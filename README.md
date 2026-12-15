@@ -90,6 +90,12 @@ html.rf tr.issue.status-7 td.status[data-rf-st]::before,
 #search-results .rf-st[data-rf-st^="Testing" i] { background: var(--rf-st3-bg); color: var(--rf-st3-fg); }
 ```
 
+## Recommended editor
+
+For WYSIWYG editing the recommended editor is CKEditor 5 from the plugin [redmine_ckeditor5](https://github.com/redmine-friendly/redmine_ckeditor5) (needs Redmine 6.1 or newer). The theme styles its toolbar, panels and content, so the editor matches the rest of the page and the text looks the same while editing and after saving. The plugin's "UI color" setting has no effect with this theme; change the editor colours through the `--rf-*` variables instead.
+
+The theme does not depend on it: the standard Redmine text formatting (CommonMark, Textile) works as well.
+
 ## Upgrading
 
 Replace the `themes/redmine_friendly` directory with the new version, precompile assets again and restart Redmine.

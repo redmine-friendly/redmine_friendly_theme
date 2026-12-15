@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Projekty - Demo Projekty</title></head>
+<body class="controller-projects action-index">
+<div id="wrapper">
+  <div id="sidebar"><div id="sidebar-wrapper">
+    <h3>Uzivatelske dotazy</h3>
+    <ul class="queries">
+      <li><a class="query" href="/projects?query_id=5">Moje projekty</a></li>
+      <li><a class="query" href="/projects?query_id=6">Moje zalozky</a></li>
+    </ul>
+  </div></div>
+  <div id="content">
+    <h2>Projekty</h2>
+    <form id="query_form" action="/projects" method="get"><input type="hidden" name="set_filter" value="1"><p class="buttons"><a class="icon icon-reload" href="/projects?set_filter=1&amp;sort="><span class="icon-label">Smazat</span></a></p></form>
+    <div id="projects-index"><ul class='projects root'>
+      <li class='root'><div class='root'><a class="project root leaf" href="/projects/it">IT</a></div></li>
+    </ul></div>
+  </div>
+</div>
+</body>
+</html>

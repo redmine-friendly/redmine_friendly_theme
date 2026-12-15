@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Kalendar - Demo Projekty</title></head>
+<body class="controller-calendars action-show avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="administration" href="/admin">Administrace</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>Kalendar</h1>
+  <div id="main-menu" class="tabs">
+    <ul>
+      <li><a class="projects" href="/projects">Projekty</a></li>
+      <li><a class="activity" href="/activity">Aktivita</a></li>
+      <li><a class="issues" href="/issues">Ukoly</a></li>
+      <li><a class="gantt" href="/issues/gantt">Gantt</a></li>
+      <li><a class="calendar selected" href="/issues/calendar">Kalendar</a></li>
+      <li><a class="agile" href="/agile">Agile</a></li>
+    </ul>
+  </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"></div></div>
+  <div id="content">
+<h2>Kalendář</h2>
+<form id="query_form" action="/projects/it/issues/calendar" method="get">
+<input type="hidden" name="set_filter" value="1"><input type="hidden" name="calendar" value="1">
+<div id="query_form_with_buttons" class="hide-when-print">
+<div id="query_form_content">
+<fieldset id="filters" class="collapsible"><legend class="icon icon-expanded">Filtry</legend>
+<div><table id="filters-table"><tr class="filter"><td class="field"><input type="checkbox" checked="checked" id="cb_status_id" name="f[]" value="status_id"></td></tr></table></div>
+</fieldset>
+</div>
+<span class="contextual pagination">
+<ul class="pages">
+<li class="previous page"><a accesskey="p" href="/projects/it/issues/calendar?month=8&amp;year=2026">« Srpen</a></li><li class="next page"><a accesskey="n" href="/projects/it/issues/calendar?month=10&amp;year=2026">Říjen »</a></li>
+</ul>
+</span>
+<p class="buttons">
+<label for="month">Měsíc</label>
+<select id="month" name="month"><option value="1">Leden</option><option value="2">Únor</option><option value="3">Březen</option><option value="4">Duben</option><option value="5">Květen</option><option value="6">Červen</option><option value="7">Červenec</option><option value="8">Srpen</option><option value="9" selected="selected">Září</option><option value="10">Říjen</option><option value="11">Listopad</option><option value="12">Prosinec</option></select>
+<label for="year">Rok</label>
+<select id="year" name="year"><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected="selected">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option></select>
+<a class="icon icon-checked" href="#">Použít</a>
+<a class="icon icon-reload" href="/projects/it/issues/calendar?set_filter=1">Smazat</a>
+</p>
+</div>
+</form>
+<form data-cm-url="/issues/context_menu" action="/projects/it/issues/calendar" method="post">
+<input type="hidden" name="back_url" value="/projects/it/issues/calendar">
+<ul class="cal">
+<li scope="col" title="Týden" class="calhead week-number"></li>
+<li scope="col" class="calhead">Pondělí</li>
+<li scope="col" class="calhead">Úterý</li>
+<li scope="col" class="calhead">Středa</li>
+<li scope="col" class="calhead">Čtvrtek</li>
+<li scope="col" class="calhead">Pátek</li>
+<li scope="col" class="calhead">Sobota</li>
+<li scope="col" class="calhead">Neděle</li>
+<li class="week-number">
+<span class="label-week">Týden</span> 36
+</li>
+<li class="other-month calbody">
+<p class="day-num">31
+<span class="abbr-day">(Po)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">1
+<span class="abbr-day">(Út)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">2
+<span class="abbr-day">(St)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">3
+<span class="abbr-day">(Čt)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">4
+<span class="abbr-day">(Pá)</span>
+</p>
+<div class="issue tracker-1 status-1 priority-2 priority-default tooltip hascontextmenu starting ending">
+<svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-go-end"></use></svg>
+<a class="issue tracker-1 status-1 priority-2 priority-default" href="/issues/579">Úkol #579</a>: test dílčí
+<span class="tip"><strong>Úkol #579</strong>: test dílčí<br><strong>Stav</strong>: Nový</span>
+<input type="checkbox" name="ids[]" value="579" style="display:none;">
+</div>
+<div class="issue tracker-1 status-2 overdue priority-2 priority-default tooltip hascontextmenu ending">
+<svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-end"></use></svg>
+<a class="issue tracker-1 status-2 overdue priority-2 priority-default" href="/issues/578">Úkol #578</a>: test
+<span class="tip"><strong>Úkol #578</strong>: test<br><strong>Stav</strong>: Nový</span>
+<input type="checkbox" name="ids[]" value="578" style="display:none;">
+</div>
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">5
+<span class="abbr-day">(So)</span>
+</p>
+
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">6
+<span class="abbr-day">(Ne)</span>
+</p>
+
+</li>
+<li class="week-number">
+<span class="label-week">Týden</span> 37
+</li>
+<li class="this-month calbody">
+<p class="day-num">7
+<span class="abbr-day">(Po)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">8
+<span class="abbr-day">(Út)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">9
+<span class="abbr-day">(St)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">10
+<span class="abbr-day">(Čt)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">11
+<span class="abbr-day">(Pá)</span>
+</p>
+
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">12
+<span class="abbr-day">(So)</span>
+</p>
+
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">13
+<span class="abbr-day">(Ne)</span>
+</p>
+
+</li>
+<li class="week-number">
+<span class="label-week">Týden</span> 38
+</li>
+<li class="this-month calbody">
+<p class="day-num">14
+<span class="abbr-day">(Po)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">15
+<span class="abbr-day">(Út)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">16
+<span class="abbr-day">(St)</span>
+</p>
+<span class="icon icon-package">
+<svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--package"></use></svg>
+<a class="version" href="/versions/7">v1.0</a>
+</span>
+</li>
+<li class="this-month calbody">
+<p class="day-num">17
+<span class="abbr-day">(Čt)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">18
+<span class="abbr-day">(Pá)</span>
+</p>
+
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">19
+<span class="abbr-day">(So)</span>
+</p>
+
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">20
+<span class="abbr-day">(Ne)</span>
+</p>
+
+</li>
+<li class="week-number">
+<span class="label-week">Týden</span> 39
+</li>
+<li class="this-month calbody">
+<p class="day-num">21
+<span class="abbr-day">(Po)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">22
+<span class="abbr-day">(Út)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">23
+<span class="abbr-day">(St)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">24
+<span class="abbr-day">(Čt)</span>
+</p>
+<div class="issue tracker-1 status-1 priority-2 priority-default tooltip hascontextmenu starting">
+<svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-go"></use></svg>
+<a class="issue tracker-1 status-1 priority-2 priority-default" href="/issues/584">Úkol #584</a>: test 3 dny
+<span class="tip"><strong>Úkol #584</strong>: test 3 dny<br><strong>Stav</strong>: Nový</span>
+<input type="checkbox" name="ids[]" value="584" style="display:none;">
+</div>
+</li>
+<li class="this-month calbody">
+<p class="day-num">25
+<span class="abbr-day">(Pá)</span>
+</p>
+<div class="issue tracker-1 status-3 priority-2 priority-default tooltip hascontextmenu starting ending">
+Správa sítě -
+<svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-go-end"></use></svg>
+<a class="issue tracker-1 status-3 priority-2 priority-default" href="/issues/583">Úkol #583</a>: test inline
+<span class="tip"><strong>Úkol #583</strong>: test inline<br><strong>Stav</strong>: Nový</span>
+<input type="checkbox" name="ids[]" value="583" style="display:none;">
+</div>
+<div class="issue tracker-1 status-5 closed priority-2 priority-default tooltip hascontextmenu starting ending">
+<svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-go-end"></use></svg>
+<a class="issue tracker-1 status-5 closed priority-2 priority-default" href="/issues/582">Úkol #582</a>: test popup
+<span class="tip"><strong>Úkol #582</strong>: test popup<br><strong>Stav</strong>: Nový</span>
+<input type="checkbox" name="ids[]" value="582" style="display:none;">
+</div>
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">26
+<span class="abbr-day">(So)</span>
+</p>
+
+</li>
+<li class="this-month nwday calbody">
+<p class="day-num">27
+<span class="abbr-day">(Ne)</span>
+</p>
+
+</li>
+<li class="week-number">
+<span class="label-week">Týden</span> 40
+</li>
+<li class="this-month calbody">
+<p class="day-num">28
+<span class="abbr-day">(Po)</span>
+</p>
+
+</li>
+<li class="this-month today calbody">
+<p class="day-num">29
+<span class="abbr-day">(Út)</span>
+</p>
+
+</li>
+<li class="this-month calbody">
+<p class="day-num">30
+<span class="abbr-day">(St)</span>
+</p>
+
+</li>
+<li class="other-month calbody">
+<p class="day-num">1
+<span class="abbr-day">(Čt)</span>
+</p>
+
+</li>
+<li class="other-month calbody">
+<p class="day-num">2
+<span class="abbr-day">(Pá)</span>
+</p>
+
+</li>
+<li class="other-month nwday calbody">
+<p class="day-num">3
+<span class="abbr-day">(So)</span>
+</p>
+
+</li>
+<li class="other-month nwday calbody">
+<p class="day-num">4
+<span class="abbr-day">(Ne)</span>
+</p>
+
+</li>
+</ul>
+</form>
+<p class="legend cal">
+<span class="starting"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-go"></use></svg><span class="icon-label">Úkol začíná tento den</span></span>
+<span class="ending"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-end"></use></svg><span class="icon-label">Úkol končí tento den</span></span>
+<span class="starting ending"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--bullet-go-end"></use></svg><span class="icon-label">Úkol začíná a končí tento den</span></span>
+</p>
+</div>
+</div>
+<div id="footer">Powered by Redmine</div>
+</div>
+</body>
+</html>

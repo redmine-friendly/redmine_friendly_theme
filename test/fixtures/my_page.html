@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-my action-page avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="my-page" href="/my/page">Moje stranka</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="help" href="https://www.redmine.org/guide">Napoveda</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>IT</h1>
+  <div id="main-menu" class="tabs"><ul></ul></div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"><!-- per-fixture sidebar --></div></div>
+  <div id="content">
+<div class="contextual"><form id="block-form"></form></div>
+<h2>Moje stranka</h2>
+<div id="my-page" class="splitcontent">
+  <div id="list-top" class="block-receiver splitcontenttop"></div>
+  <div id="list-left" class="block-receiver splitcontentleft">
+    <div id="block-issuesassignedtome" class="mypage-box">
+      <div class="contextual"></div>
+      <h3>Ukoly prirazene mne (2)</h3>
+      <table class="list issues odd-even"><tbody>
+        <tr id="issue-579" class="odd issue status-1 priority-2"><td class="id"><a href="/issues/579">579</a></td><td class="status">Novy</td><td class="subject"><a href="/issues/579">test dilci</a></td></tr>
+        <tr id="issue-575" class="even issue overdue status-2 priority-2"><td class="id"><a href="/issues/575">575</a></td><td class="subject"><a href="/issues/575">Planner omega</a></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div id="list-right" class="block-receiver splitcontentright">
+    <div id="block-activity" class="mypage-box">
+      <div class="contextual"></div>
+      <h3><a href="/activity">Aktivita</a></h3>
+      <div id="activity">
+        <h3>19/09/2026</h3>
+        <dl>
+          <dt class="issue-note icon icon-issue-note me"><svg></svg><img class="gravatar" src="/g.png"><span class="time">22:58</span><span class="project">IT</span><a href="/issues/583">Ukol #583: test inline</a></dt>
+          <dd><span class="description">test</span><span class="author"><a href="/users/1">Martin Kral</a></span></dd>
+          <dt class="issue-note icon icon-issue-note grouped me"><svg></svg><span class="time">11:12</span><span class="project">IT</span><a href="/issues/583">Ukol #583: test inline</a></dt>
+          <dd class="grouped"><span class="description">test drawer</span><span class="author"><a href="/users/1">Martin Kral</a></span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+<div id="footer">Powered by Redmine</div>
+<div id="ajax-indicator" style="display:none;"><span>Nacitani...</span></div>
+<div id="ajax-modal" style="display:none;"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-issues action-show avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="my-page" href="/my/page">Moje stranka</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="help" href="https://www.redmine.org/guide">Napoveda</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>IT</h1>
+  <div id="main-menu" class="tabs">
+    <ul>
+      <li><a class="overview" href="/projects/it">Prehled</a></li>
+      <li><a class="issues selected" href="/projects/it/issues">Ukoly</a></li>
+      <li><a class="new-issue" href="/projects/it/issues/new">Novy ukol</a></li>
+      <li><a class="calendar" href="/projects/it/issues/calendar">Kalendar</a></li>
+      <li><a class="gantt" href="/projects/it/issues/gantt">Gantt</a></li>
+      <li><a class="settings" href="/projects/it/settings">Nastaveni</a></li>
+    </ul>
+  </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"><!-- per-fixture sidebar --></div></div>
+  <div id="content">
+<div class="contextual"><a class="icon icon-edit" href="/issues/579/edit">Upravit</a></div>
+<h2 class="inline-block">Ukol #579</h2><span class="badge badge-status-open">otevreny</span>
+<div class="issue tracker-1 status-1 priority-2 priority-default details">
+  <div class="subject"><h3>test dilci</h3></div>
+  <p class="author">Pridal <a class="user active" href="/users/1">Martin Kral</a> pred 3 dny.</p>
+  <div class="attributes">
+    <div class="splitcontent">
+      <div class="splitcontentleft">
+        <div class="attribute status"><div class="label">Stav:</div><div class="value">Novy</div></div>
+        <div class="attribute priority"><div class="label">Priorita:</div><div class="value">Normalni</div></div>
+        <div class="attribute assigned-to"><div class="label">Prirazeno:</div><div class="value"><a class="user active" href="/users/1">Martin Kral</a></div></div>
+      </div>
+      <div class="splitcontentright">
+        <div class="attribute start-date"><div class="label">Zacatek:</div><div class="value">28.08.2026</div></div>
+        <div class="attribute due-date"><div class="label">Uzavrit do:</div><div class="value">04.09.2026</div></div>
+        <div class="attribute progress"><div class="label">Hotovo:</div><div class="value"><div class="progress"><div class="closed" style="width:0%"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <div class="description">
+    <p><strong>Popis</strong></p>
+    <div id="issue_description_wiki" class="wiki"><p>Dilci testovaci ukol.</p></div>
+  </div>
+  <div id="friendly-checklist" class="fcl" data-fcl-block="1"><ul class="fcl-list"></ul></div>
+  <hr />
+  <div id="issue_tree">
+    <div class="contextual"><a href="/projects/it/issues/new?issue%5Bparent_issue_id%5D=579">Pridat</a></div>
+    <p><strong>Podukoly</strong></p>
+    <form data-cm-url="/issues/context_menu"><table class="list issues odd-even">
+      <tr class="issue issue-580 hascontextmenu status-2 priority-2 priority-default child"><td class="checkbox"><input type="checkbox" name="ids[]" value="580"></td><td class="subject"><a class="issue tracker-1 status-2 priority-2 priority-default child" href="/issues/580">Ukol #580</a>: Priprava podkladu</td><td class="status">V realizaci</td><td class="assigned_to"><a class="user active" href="/users/1">Martin Kral</a></td><td class="start_date">01.09.2026</td><td class="due_date">30.09.2026</td><td class="done_ratio"><table class="progress progress-30"><tr><td style="width: 30%;" class="closed"></td><td style="width: 70%;" class="todo"></td></tr></table></td><td class="buttons"><a title="Odstranit" class="icon-only icon-link-break" href="#"><svg class="s18 icon-svg" aria-hidden="true"></svg><span class="icon-label">Odstranit</span></a><a title="Akce" class="icon-only icon-actions js-contextmenu" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons.svg#icon--3-bullets"></use></svg><span class="icon-label">Akce</span></a></td></tr>
+      <tr class="issue issue-581 hascontextmenu status-1 priority-2 priority-default child idnt idnt-1"><td class="checkbox"><input type="checkbox" name="ids[]" value="581"></td><td class="subject"><a class="issue tracker-1 status-1 priority-2 priority-default child" href="/issues/581">Ukol #581</a>: Kontrola</td><td class="status">Novy</td><td class="assigned_to"></td><td class="start_date"></td><td class="due_date"></td><td class="done_ratio"></td><td class="buttons"><a title="Akce" class="icon-only icon-actions js-contextmenu" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons.svg#icon--3-bullets"></use></svg><span class="icon-label">Akce</span></a></td></tr>
+    </table></form>
+  </div>
+  <hr />
+  <div id="relations">
+    <div class="contextual"><a href="#" onclick="return false;">Pridat</a></div>
+    <p><strong>Souvisejici ukoly</strong></p>
+    <form data-cm-url="/issues/context_menu"><table class="list issues odd-even">
+      <tr id="relation-7" class="issue hascontextmenu status-3 priority-2 priority-default rel-relates"><td class="checkbox"><input type="checkbox" name="ids[]" value="512"></td><td class="subject">Souvisi s <a class="issue tracker-1 status-3 priority-2 priority-default" href="/issues/512">Ukol #512</a>: Starsi pozadavek</td><td class="status">Ceka</td><td class="assigned_to"><a class="user active" href="/users/2">Jana Novakova</a></td><td class="start_date"></td><td class="due_date">02.09.2026</td><td class="done_ratio"></td><td class="buttons"><a title="Odstranit" class="icon-only icon-link-break" href="#"><svg class="s18 icon-svg" aria-hidden="true"></svg><span class="icon-label">Odstranit</span></a><a title="Akce" class="icon-only icon-actions js-contextmenu" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons.svg#icon--3-bullets"></use></svg><span class="icon-label">Akce</span></a></td></tr>
+    </table></form>
+  </div>
+</div>
+<div id="history">
+  <div class="tabs">
+    <ul>
+      <li><a href="#" id="tab-notes" class="selected">Komentare</a></li>
+      <li><a href="#" id="tab-history">Historie</a></li>
+    </ul>
+  </div>
+  <div id="tab-content-notes" class="tab-content">
+    <div class="journal has-notes" id="change-100">
+      <h4><a class="user active" href="/users/1">Martin Kral</a> <a href="#note-1">#1</a></h4>
+      <div class="wiki"><p>test</p></div>
+    </div>
+  </div>
+  <div id="tab-content-history" class="tab-content" style="display:none;"></div>
+</div>
+<div id="update" style="display:none;">
+  <h3>Upravit</h3>
+  <form id="issue-form" action="/issues/579" method="post">
+    <div class="box tabular">
+      <div id="all_attributes">
+        <p><label class="inline"><input type="checkbox" id="issue_is_private" name="issue[is_private]"> Soukromy</label></p>
+        <p><label for="issue_project_id">Projekt</label><select id="issue_project_id" name="issue[project_id]"><option>IT</option></select></p>
+        <p><label for="issue_author_id">Autor</label><a href="#" class="rf-author-edit">Upravit</a><select id="issue_author_id" name="issue[author_id]"><option>Martin Kral</option></select></p>
+        <p><label for="issue_tracker_id">Fronta</label><select id="issue_tracker_id" name="issue[tracker_id]"><option>Ukol</option></select></p>
+        <p><label for="issue_subject">Predmet</label><input type="text" id="issue_subject" name="issue[subject]" value="test dilci"></p>
+        <p><label for="issue_description">Popis</label><a href="#" onclick="$(this).hide(); $(&quot;#issue_description_and_toolbar&quot;).show(); return false;" class="icon icon-edit">Upravit</a><span id="issue_description_and_toolbar" style="display:none"><textarea id="issue_description" name="issue[description]"></textarea></span></p>
+        <div id="attributes">
+          <div class="splitcontent">
+            <div class="splitcontentleft">
+              <p><label for="issue_status_id">Stav</label><select id="issue_status_id" name="issue[status_id]"><option>Novy</option></select></p>
+              <p><label for="issue_priority_id">Priorita</label><select id="issue_priority_id" name="issue[priority_id]"><option>Normalni</option></select></p>
+              <p><label for="issue_assigned_to_id">Prirazeno</label><select id="issue_assigned_to_id" name="issue[assigned_to_id]"><option>Martin Kral</option></select></p>
+              <p><label for="issue_category_id">Kategorie</label><select id="issue_category_id" name="issue[category_id]"><option>--</option></select></p>
+              <p><label for="issue_fixed_version_id">Verze</label><select id="issue_fixed_version_id" name="issue[fixed_version_id]"><option>--</option></select></p>
+              <p><label for="issue_parent_issue_id">Rodicovsky ukol</label><input type="text" id="issue_parent_issue_id" name="issue[parent_issue_id]"></p>
+            </div>
+            <div class="splitcontentright">
+              <p><label for="issue_start_date">Zacatek</label><input type="date" id="issue_start_date" name="issue[start_date]"></p>
+              <p><label for="issue_due_date">Uzavrit do</label><input type="date" id="issue_due_date" name="issue[due_date]"></p>
+              <p><label for="issue_estimated_hours">Odhadovana doba</label><input type="text" id="issue_estimated_hours" name="issue[estimated_hours]"></p>
+              <p><label for="issue_done_ratio">% Hotovo</label><select id="issue_done_ratio" name="issue[done_ratio]"><option>0 %</option></select></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <fieldset class="tabular" id="log_time"><legend>Pridat cas</legend><p><label for="time_entry_hours">Straveny cas</label><input type="text" id="time_entry_hours" name="time_entry[hours]"></p></fieldset>
+    <fieldset id="add_notes"><legend>Poznamka</legend><textarea id="issue_notes" name="issue[notes]"></textarea></fieldset>
+    <input type="submit" value="Potvrdit">
+    <a href="/issues/579" onclick="$('#update').hide(); return false;">Storno</a>
+  </form>
+</div>
+  </div>
+</div>
+<div id="footer">Powered by Redmine</div>
+<div id="ajax-indicator" style="display:none;"><span>Nacitani...</span></div>
+<div id="ajax-modal" style="display:none;"></div>
+</div>
+</body>
+</html>

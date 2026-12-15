@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-admin action-index avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="contacts" href="/contacts">Kontakty</a></li>
+    <li><a class="questions" href="/questions">Otazky</a></li>
+    <li><a class="administration" href="/admin">Administrace</a></li>
+    <li><a class="help top-submenu" href="#">?</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>IT</h1>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"></div>
+  <div id="content">
+<h2>Administrace</h2>
+<div id="admin-index">
+  <div id="admin-menu">
+    <ul>
+      <li><a class="projects" href="/admin/projects">Projekty</a></li>
+      <li><a class="users" href="/users">Uzivatele</a></li>
+      <li><a class="groups" href="/groups">Skupiny</a></li>
+      <li><a class="settings" href="/settings">Nastaveni</a></li>
+      <li><a class="plugins" href="/admin/plugins">Doplnky</a></li>
+      <li><a class="info" href="/admin/info">Informace</a></li>
+    </ul>
+  </div>
+</div>
+</div>
+<div id="footer">Powered by Redmine</div>
+<div id="ajax-indicator" style="display:none;"><span>Nacitani...</span></div>
+<div id="ajax-modal" style="display:none;"></div>
+</div>
+</body>
+</html>

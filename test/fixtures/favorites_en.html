@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Issues - Demo Projects</title></head>
+<body class="controller-issues action-index">
+<div id="wrapper">
+<div id="top-menu">
+  <div id="account"><ul>
+    <li><a class="my-account" href="/my/account">My account</a></li>
+    <li><a class="logout" href="/logout">Sign out</a></li>
+  </ul></div>
+  <div id="loggedas">Logged in as <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Home</a></li>
+    <li><a class="my-page" href="/my/page">My page</a></li>
+    <li><a class="projects" href="/projects">Projects</a></li>
+  </ul>
+</div>
+<div id="header">
+  <div id="project-jump" class="drdn">
+    <span class="drdn-trigger">IT</span>
+    <div class="drdn-content"><div class="drdn-items projects autocomplete">
+      <strong>Bookmarks</strong>
+      <a href="/projects/it?jump=issues" title="IT" class="selected">IT</a>
+      <a href="/projects/digitalizace?jump=issues" title="Digitalizace">Digitalizace</a>
+      <strong>Recently used</strong>
+      <a href="/projects/marketing?jump=issues" title="Marketing">Marketing</a>
+      <strong>Projects</strong>
+      <a href="/projects/omega?jump=issues" title="Omega">Omega</a>
+    </div></div>
+  </div>
+  <div id="quick-search">
+    <form action="/search" method="get"><input type="text" name="q" id="q"></form>
+  </div>
+  <h1>IT</h1>
+  <div id="main-menu" class="tabs"><ul>
+    <li><a class="overview" href="/projects/it">Overview</a></li>
+    <li><a class="issues selected" href="/projects/it/issues">Issues</a></li>
+  </ul></div>
+</div>
+<div id="main"><div id="content"><h2>Issues</h2></div></div>
+</div>
+</body>
+</html>

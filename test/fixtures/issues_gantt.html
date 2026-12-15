@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Gantt - Demo Projekty</title></head>
+<body class="controller-gantts action-show avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="administration" href="/admin">Administrace</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>Gantt</h1>
+  <div id="main-menu" class="tabs">
+    <ul>
+      <li><a class="projects" href="/projects">Projekty</a></li>
+      <li><a class="activity" href="/activity">Aktivita</a></li>
+      <li><a class="issues" href="/issues">Ukoly</a></li>
+      <li><a class="gantt selected" href="/issues/gantt">Gantt</a></li>
+      <li><a class="calendar" href="/issues/calendar">Kalendar</a></li>
+      <li><a class="agile" href="/agile">Agile</a></li>
+    </ul>
+  </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"></div></div>
+  <div id="content">
+<div class="contextual">
+</div>
+<h2>Ganttův diagram</h2>
+<form id="query_form" action="/projects/it/issues/gantt" method="get">
+<input type="hidden" name="set_filter" value="1"><input type="hidden" name="gantt" value="1">
+<div id="query_form_with_buttons" class="hide-when-print">
+<div id="query_form_content">
+<fieldset id="filters" class="collapsible"><legend class="icon icon-expanded">Filtry</legend>
+<div><table id="filters-table"><tr class="filter"><td class="field"><input type="checkbox" checked="checked" id="cb_status_id" name="f[]" value="status_id"></td></tr></table></div>
+</fieldset>
+<fieldset id="options" class="collapsible collapsed"><legend class="icon icon-collapsed">Možnosti</legend><div style="display: none;"></div></fieldset>
+</div>
+<p class="contextual">
+  <span>
+    <a class="icon icon-zoom-in" href="/projects/it/issues/gantt?month=9&amp;months=6&amp;year=2026&amp;zoom=3"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--zoom-in"></use></svg><span class="icon-label">Přiblížit</span></a>
+    <a class="icon icon-zoom-out" href="/projects/it/issues/gantt?month=9&amp;months=6&amp;year=2026&amp;zoom=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-abc.svg#icon--zoom-out"></use></svg><span class="icon-label">Oddálit</span></a>
+  </span>
+  <span>
+    <a accesskey="p" href="/projects/it/issues/gantt?month=8&amp;months=6&amp;year=2026&amp;zoom=2">« Srpen</a> | <a accesskey="n" href="/projects/it/issues/gantt?month=10&amp;months=6&amp;year=2026&amp;zoom=2">Říjen »</a>
+  </span>
+</p>
+<p class="buttons">
+  <input type="number" name="months" id="months" value="6" min="1" max="24" autocomplete="off">
+  měsíců od
+  <select id="month" name="month"><option value="1">Leden</option><option value="2">Únor</option><option value="3">Březen</option><option value="4">Duben</option><option value="5">Květen</option><option value="6">Červen</option><option value="7">Červenec</option><option value="8">Srpen</option><option value="9" selected="selected">Září</option><option value="10">Říjen</option><option value="11">Listopad</option><option value="12">Prosinec</option></select>
+  <select id="year" name="year"><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected="selected">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option></select>
+  <input type="hidden" name="zoom" id="zoom" value="2">
+  <a class="icon icon-checked" href="#">Použít</a>
+  <a class="icon icon-reload" href="/projects/it/issues/gantt?set_filter=1">Smazat</a>
+</p>
+</div>
+</form>
+<table class='gantt-table'>
+<tr>
+<td style="width:332px;" class="gantt_subjects_column">
+<div style="position:relative;height: 450px;width: 331px;" class="gantt_subjects_container">
+<div style="width: 331px;height: 36px;background: #eee;" class="gantt_hdr"></div>
+<div style="z-index: 1;width: 331px;height: 426px;overflow: hidden;" class="gantt_hdr"></div>
+<div class="gantt_subjects">
+<form data-cm-url="/issues/context_menu" action="/projects/it/issues/gantt" method="post">
+<div class="project-name open" style="position: absolute;top:44px;left:4px;width:326px;"><span class="icon icon-expanded expander"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--angle-down"></use></svg></span><span class="icon icon-projects"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--projects"></use></svg><a href="/projects/it">IT</a></span></div>
+<div id="issue-227" class="issue-subject hascontextmenu" title="Ukončení pracovního poměru - ABC" style="position: absolute;top:64px;left:36px;width:312px;"><span class="issue-overdue icon icon-issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--issue"></use></svg><input type="checkbox" name="ids[]" value="227" style="display:none;" class="toggle-selection"><a class="issue tracker-1 status-2 priority-2" href="/issues/227">Úkol #227</a>: Ukončení pracovního poměru - ABC</span></div>
+<div id="issue-584" class="issue-subject hascontextmenu" title="test 3 dny" style="position: absolute;top:84px;left:36px;width:312px;"><span class="issue-behind-schedule icon icon-issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--issue"></use></svg><input type="checkbox" name="ids[]" value="584" style="display:none;" class="toggle-selection"><a class="issue tracker-1 status-2 priority-2" href="/issues/584">Úkol #584</a>: test 3 dny</span></div>
+<div id="issue-3" class="issue-subject hascontextmenu open" title="Optimalizace redmine" style="position: absolute;top:104px;left:18px;width:312px;"><span class="icon icon-expanded expander"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--angle-down"></use></svg></span><span class="icon icon-issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--issue"></use></svg><input type="checkbox" name="ids[]" value="3" style="display:none;" class="toggle-selection"><a class="issue tracker-1 status-2 priority-2" href="/issues/3">Úkol #3</a>: Optimalizace redmine</span></div>
+<div id="issue-4" class="issue-subject hascontextmenu" title="Doinstalace základních pluginů" style="position: absolute;top:124px;left:54px;width:294px;"><span class="icon icon-issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--issue"></use></svg><input type="checkbox" name="ids[]" value="4" style="display:none;" class="toggle-selection"><a class="issue tracker-1 status-2 priority-2" href="/issues/4">Úkol #4</a>: Doinstalace základních pluginů</span></div>
+<div id="issue-582" class="issue-subject hascontextmenu" title="test popup" style="position: absolute;top:144px;left:36px;width:312px;"><span class="issue-closed icon icon-issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="#icon--issue"></use></svg><input type="checkbox" name="ids[]" value="582" style="display:none;" class="toggle-selection"><a class="issue tracker-1 status-2 priority-2" href="/issues/582">Úkol #582</a>: test popup</span></div>
+</form>
+</div>
+</div>
+</td>
+<td>
+<div style="position:relative;height:450px;overflow:auto;" id="gantt_area">
+<div style="width: 723px;height: 36px;background: #eee;" class="gantt_hdr">&nbsp;</div>
+<div class="gantt_hdr" style="left: 0px;width: 119px;height: 18px;"><a title="Září 2026" href="/projects/it/issues/gantt?month=9&amp;months=1&amp;year=2026">2026-9</a></div>
+<div class="gantt_hdr" style="left: 120px;width: 123px;height: 18px;"><a title="Říjen 2026" href="/projects/it/issues/gantt?month=10&amp;months=1&amp;year=2026">2026-10</a></div>
+<div class="gantt_hdr" style="left: 244px;width: 119px;height: 18px;"><a title="Listopad 2026" href="/projects/it/issues/gantt?month=11&amp;months=1&amp;year=2026">2026-11</a></div>
+<div class="gantt_hdr" style="left: 364px;width: 123px;height: 18px;"><a title="Prosinec 2026" href="/projects/it/issues/gantt?month=12&amp;months=1&amp;year=2026">2026-12</a></div>
+<div class="gantt_hdr" style="left: 488px;width: 123px;height: 18px;"><a title="Leden 2027" href="/projects/it/issues/gantt?month=1&amp;months=1&amp;year=2027">2027-1</a></div>
+<div class="gantt_hdr" style="left: 612px;width: 111px;height: 18px;"><a title="Únor 2027" href="/projects/it/issues/gantt?month=2&amp;months=1&amp;year=2027">2027-2</a></div>
+<div class="gantt_hdr" style="left: 0px;top: 19px;width: 23px;height: 407px;">&nbsp;</div>
+<div class="gantt_hdr" style="left: 24px;top: 19px;width: 27px;height: 407px;"><small>37</small></div>
+<div class="gantt_hdr" style="left: 52px;top: 19px;width: 27px;height: 407px;"><small>38</small></div>
+<div class="gantt_hdr" style="left: 80px;top: 19px;width: 27px;height: 407px;"><small>39</small></div>
+<div class="gantt_hdr" style="left: 108px;top: 19px;width: 27px;height: 407px;"><small>40</small></div>
+<div class="gantt_hdr" style="left: 136px;top: 19px;width: 27px;height: 407px;"><small>41</small></div>
+<div class="gantt_hdr" style="left: 164px;top: 19px;width: 27px;height: 407px;"><small>42</small></div>
+<div class="gantt_hdr" style="left: 192px;top: 19px;width: 27px;height: 407px;"><small>43</small></div>
+<div class="gantt_hdr" style="left: 220px;top: 19px;width: 27px;height: 407px;"><small>44</small></div>
+<div class="gantt_hdr" style="left: 248px;top: 19px;width: 27px;height: 407px;"><small>45</small></div>
+<div class="gantt_hdr" style="left: 276px;top: 19px;width: 27px;height: 407px;"><small>46</small></div>
+<div class="gantt_hdr" style="left: 304px;top: 19px;width: 27px;height: 407px;"><small>47</small></div>
+<div class="gantt_hdr" style="left: 332px;top: 19px;width: 27px;height: 407px;"><small>48</small></div>
+<div class="gantt_hdr" style="left: 360px;top: 19px;width: 27px;height: 407px;"><small>49</small></div>
+<div class="gantt_hdr" style="left: 388px;top: 19px;width: 27px;height: 407px;"><small>50</small></div>
+<div class="gantt_hdr" style="left: 416px;top: 19px;width: 27px;height: 407px;"><small>51</small></div>
+<div class="gantt_hdr" style="left: 444px;top: 19px;width: 27px;height: 407px;"><small>52</small></div>
+<div class="gantt_hdr" style="left: 472px;top: 19px;width: 27px;height: 407px;"><small>53</small></div>
+<div class="gantt_hdr" style="left: 500px;top: 19px;width: 27px;height: 407px;"><small>1</small></div>
+<div class="gantt_hdr" style="left: 528px;top: 19px;width: 27px;height: 407px;"><small>2</small></div>
+<div class="gantt_hdr" style="left: 556px;top: 19px;width: 27px;height: 407px;"><small>3</small></div>
+<div class="gantt_hdr" style="left: 584px;top: 19px;width: 27px;height: 407px;"><small>4</small></div>
+<div class="gantt_hdr" style="left: 612px;top: 19px;width: 27px;height: 407px;"><small>5</small></div>
+<div class="gantt_hdr" style="left: 640px;top: 19px;width: 27px;height: 407px;"><small>6</small></div>
+<div class="gantt_hdr" style="left: 668px;top: 19px;width: 27px;height: 407px;"><small>7</small></div>
+<div class="gantt_hdr" style="left: 696px;top: 19px;width: 27px;height: 407px;"><small>8</small></div>
+<form data-cm-url="/issues/context_menu" action="/projects/it/issues/gantt" method="post">
+<div class="task project task_todo" style="top:44px;left:0px;width:544px;">&nbsp;</div><div class="task project label" style="top:44px;left:552px;width:15px;">IT</div>
+<div class="task leaf task_todo" id="task-todo-issue-227" style="top:64px;left:0px;width:78px;">&nbsp;</div><div class="task leaf task_late" style="top:64px;left:0px;width:78px;">&nbsp;</div><div class="task leaf task_done" id="task-done-issue-227" style="top:64px;left:0px;width:39px;">&nbsp;</div><div class="task leaf label" style="top:64px;left:88px;width:15px;">V realizaci 50%</div><div class="tooltip hascontextmenu" style="position: absolute;top:64px;left:0px;width:78px;height:12px;"><span class="tip"><strong>Úkol #227</strong>: Ukončení pracovního poměru - ABC<br><strong>Stav</strong>: V</span><input type="checkbox" name="ids[]" value="227" style="display:none;" class="toggle-selection"></div>
+<div class="task leaf task_todo" id="task-todo-issue-584" style="top:84px;left:92px;width:66px;">&nbsp;</div><div class="task leaf task_late" style="top:84px;left:92px;width:22px;">&nbsp;</div><div class="task leaf label" style="top:84px;left:168px;width:15px;">Nový 0%</div><div class="tooltip hascontextmenu" style="position: absolute;top:84px;left:92px;width:66px;height:12px;"><span class="tip"><strong>Úkol #584</strong>: test 3 dny<br><strong>Stav</strong>: Nový</span><input type="checkbox" name="ids[]" value="584" style="display:none;" class="toggle-selection"></div>
+<div class="task parent task_todo" id="task-todo-issue-3" style="top:104px;left:56px;width:366px;">&nbsp;</div><div class="task parent task_done" id="task-done-issue-3" style="top:104px;left:56px;width:109px;">&nbsp;</div><div class="task parent marker starting" style="top:104px;left:56px;width:15px;">&nbsp;</div><div class="task parent marker ending" style="top:104px;left:424px;width:15px;">&nbsp;</div><div class="task parent label" style="top:104px;left:432px;width:15px;">V realizaci 30%</div><div class="tooltip hascontextmenu" style="position: absolute;top:104px;left:56px;width:366px;height:12px;"><span class="tip"><strong>Úkol #3</strong>: Optimalizace redmine<br><strong>Stav</strong>: V</span><input type="checkbox" name="ids[]" value="3" style="display:none;" class="toggle-selection"></div>
+<div class="task leaf task_todo" id="task-todo-issue-4" style="top:124px;left:120px;width:202px;">&nbsp;</div><div class="task leaf task_done" id="task-done-issue-4" style="top:124px;left:120px;width:161px;">&nbsp;</div><div class="task leaf label" style="top:124px;left:332px;width:15px;">V realizaci 80%</div><div class="tooltip hascontextmenu" style="position: absolute;top:124px;left:120px;width:202px;height:12px;"><span class="tip"><strong>Úkol #4</strong>: Doinstalace základních pluginů<br><strong>Stav</strong>: V</span><input type="checkbox" name="ids[]" value="4" style="display:none;" class="toggle-selection"></div>
+<div class="task leaf task_todo" id="task-todo-issue-582" style="top:144px;left:248px;width:298px;">&nbsp;</div><div class="task leaf task_done" id="task-done-issue-582" style="top:144px;left:248px;width:298px;">&nbsp;</div><div class="task leaf label" style="top:144px;left:556px;width:15px;">Vyřešený 100%</div><div class="tooltip hascontextmenu" style="position: absolute;top:144px;left:248px;width:298px;height:12px;"><span class="tip"><strong>Úkol #582</strong>: test popup<br><strong>Stav</strong>: Vyřešený</span><input type="checkbox" name="ids[]" value="582" style="display:none;" class="toggle-selection"></div>
+</form>
+<div style="position: absolute;height: 390px;top: 37px;left: 119px;width:10px;border-left: 1px dashed red;" id="today_line">&nbsp;</div>
+<div style="position: absolute;height: 390px;top: 37px;left: 0px;width: 723px;" id="gantt_draw_area"></div>
+</div>
+</td>
+</tr>
+</table>
+<span class="pagination">
+  <ul class="pages">
+    <li class="previous page"><a accesskey="p" href="/projects/it/issues/gantt?month=3&amp;months=6&amp;year=2026&amp;zoom=2">« Předchozí</a></li><li class="next page"><a accesskey="n" href="/projects/it/issues/gantt?month=3&amp;months=6&amp;year=2027&amp;zoom=2">Další »</a></li>
+  </ul>
+</span>
+<p class="other-formats">Také k dispozici v: <span><a class="pdf" href="/projects/it/issues/gantt.pdf">PDF</a></span> <span><a class="png" href="/projects/it/issues/gantt.png">PNG</a></span></p>
+</div>
+</div>
+<div id="footer">Powered by Redmine</div>
+</div>
+</body>
+</html>

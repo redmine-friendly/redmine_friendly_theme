@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-issues action-index">
+<div id="wrapper">
+<div id="top-menu">
+  <div id="account"><ul>
+    <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+    <li><a class="logout" href="/logout">Odhlaseni</a></li>
+  </ul></div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="my-page" href="/my/page">Moje stranka</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+  </ul>
+</div>
+<div id="header">
+  <!-- Core render_project_jump_box output: div#project-jump.drdn, projects
+       grouped under localized <strong> headings (Bookmarks / Recently used /
+       Projects). Diacritics via HTML entities so the fixture stays ASCII on
+       disk while the DOM carries the real "Zalozky" text. -->
+  <div id="project-jump" class="drdn">
+    <span class="drdn-trigger">IT</span>
+    <div class="drdn-content"><div class="drdn-items projects autocomplete">
+      <strong>Z&aacute;lo&#382;ky</strong>
+      <a href="/projects/it?jump=issues" title="IT" class="selected">IT</a>
+      <a href="/projects/digitalizace?jump=issues" title="Digitalizace">Digitalizace</a>
+      <a href="/projects/it-interni?jump=issues" title="IT-interni">IT-interni</a>
+      <strong>Ned&aacute;vno pou&#382;it&eacute;</strong>
+      <a href="/projects/marketing?jump=issues" title="Marketing">Marketing</a>
+      <strong>Projekty</strong>
+      <a href="/projects/omega?jump=issues" title="Omega">Omega</a>
+      <a href="/projects/finance?jump=issues" title="Finance">Finance</a>
+    </div></div>
+  </div>
+  <div id="quick-search">
+    <form action="/search" method="get"><input type="text" name="q" id="q"></form>
+  </div>
+  <h1>IT</h1>
+  <div id="main-menu" class="tabs"><ul>
+    <li><a class="overview" href="/projects/it">Prehled</a></li>
+    <li><a class="issues selected" href="/projects/it/issues">Ukoly</a></li>
+    <li><a class="calendar" href="/projects/it/issues/calendar">Kalendar</a></li>
+  </ul></div>
+</div>
+<div id="main"><div id="content"><h2>Ukoly</h2></div></div>
+</div>
+</body>
+</html>

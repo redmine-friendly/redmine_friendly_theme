@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Prehled - Dashboard</title></head>
+<body class="controller-projects action-show">
+<div id="wrapper">
+<div id="header"><h1>Omega</h1></div>
+<div id="main"><div id="content">
+  <div class="contextual"></div>
+  <h2>Prehled</h2>
+  <div class="mypage-box block-projectinformation">
+    <h3>Informace o projektu</h3>
+    <div class="wiki project-description"><p>Projekty a ukoly Omegy.</p></div>
+  </div>
+  <div class="mypage-box block-projectissues">
+    <h3 class="icon icon-issue">Sledovani ukolu</h3>
+    <table class="list issue-report">
+      <thead><tr><th></th><th>Otevrene</th><th>Uzavrene</th><th>Celkem</th></tr></thead>
+      <tbody>
+        <tr><td class="name"><a href="#">Ukol</a></td><td><a href="#">100</a></td><td><a href="#">80</a></td><td class="total"><a href="#">180</a></td></tr>
+        <tr><td class="name"><a href="#">Pozadavek</a></td><td><a href="#">20</a></td><td><a href="#">0</a></td><td class="total"><a href="#">20</a></td></tr>
+      </tbody>
+    </table>
+    <p><a href="#">Zobrazit vse</a></p>
+  </div>
+  <div class="mypage-box block-projecttimeentries">
+    <h3 class="icon icon-time">Sledovani casu</h3>
+    <ul><li>Straveny cas: 566:00 hodin</li></ul>
+    <p><a href="#">Detaily</a></p>
+  </div>
+  <div class="mypage-box block-projectmembers">
+    <h3 class="icon icon-group">Clenove</h3>
+    <div class="members">
+      <p><span class="label">Uzivatel:</span> <a href="/users/1" class="user active">Martin Kral</a>, <a href="/users/2" class="user active">Jan Mares</a>, <a href="/users/1" class="user active">Martin Kral</a>, <a href="/groups/9" class="user icon icon-group">Automatizace</a></p>
+      <p><span class="label">Spravce:</span> <a href="/users/1" class="user active">Martin Kral</a></p>
+    </div>
+  </div>
+  <div class="mypage-box block-projectsubprojects">
+    <h3 class="icon icon-projects">Podprojekty</h3>
+    <ul class="subprojects">
+      <li><a href="/projects/digi" class="project">Digitalizace</a></li>
+      <li><a href="/projects/it-int" class="project">IT-interni</a></li>
+    </ul>
+  </div>
+</div></div>
+</div>
+</body>
+</html>

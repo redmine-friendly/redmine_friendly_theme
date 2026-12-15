@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-issues action-edit avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="my-page" href="/my/page">Moje stranka</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="help" href="https://www.redmine.org/guide">Napoveda</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+    <div id="project-jump" class="drdn"><span class="drdn-trigger">IT</span></div>
+  </div>
+  <h1>IT</h1>
+  <div id="main-menu" class="tabs">
+    <ul>
+      <li><a class="overview" href="/projects/it">Prehled</a></li>
+      <li><a class="issues selected" href="/projects/it/issues">Ukoly</a></li>
+      <li><a class="new-issue" href="/projects/it/issues/new">Novy ukol</a></li>
+      <li><a class="calendar" href="/projects/it/issues/calendar">Kalendar</a></li>
+      <li><a class="gantt" href="/projects/it/issues/gantt">Gantt</a></li>
+      <li><a class="settings" href="/projects/it/settings">Nastaveni</a></li>
+    </ul>
+  </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"><!-- per-fixture sidebar --></div></div>
+  <div id="content">
+<h2>Uprava ukolu #579</h2>
+<form id="issue-form" action="/issues/579" method="post">
+<div class="box">
+<fieldset class="tabular"><legend>Zmenit vlastnosti</legend>
+  <div id="all_attributes">
+    <p><label class="inline"><input type="checkbox" id="issue_is_private" name="issue[is_private]"> Soukromy</label></p>
+    <p><label for="issue_project_id">Projekt</label><select id="issue_project_id" name="issue[project_id]"><option>IT</option></select></p>
+    <p><label for="issue_author_id">Autor</label><a href="#" class="rf-author-edit">Upravit</a><select id="issue_author_id" name="issue[author_id]"><option>Martin Kral</option></select></p>
+    <p><label for="issue_tracker_id">Fronta</label><select id="issue_tracker_id" name="issue[tracker_id]"><option>Ukol</option></select></p>
+    <p><label for="issue_subject">Predmet</label><input type="text" id="issue_subject" name="issue[subject]" value="test dilci"></p>
+    <p><label for="issue_description">Popis</label><textarea id="issue_description" name="issue[description]"></textarea></p>
+    <div id="attributes">
+      <div class="splitcontent">
+        <div class="splitcontentleft">
+          <p><label for="issue_status_id">Stav</label><select id="issue_status_id" name="issue[status_id]"><option>Novy</option></select></p>
+          <p><label for="issue_priority_id">Priorita</label><select id="issue_priority_id" name="issue[priority_id]"><option>Normalni</option></select></p>
+          <p><label for="issue_assigned_to_id">Prirazeno</label><select id="issue_assigned_to_id" name="issue[assigned_to_id]"><option>Martin Kral</option></select></p>
+          <p><label for="issue_category_id">Kategorie</label><select id="issue_category_id" name="issue[category_id]"><option>--</option></select></p>
+          <p><label for="issue_fixed_version_id">Verze</label><select id="issue_fixed_version_id" name="issue[fixed_version_id]"><option>--</option></select></p>
+          <p><label for="issue_parent_issue_id">Rodicovsky ukol</label><input type="text" id="issue_parent_issue_id" name="issue[parent_issue_id]"></p>
+        </div>
+        <div class="splitcontentright">
+          <p><label for="issue_start_date">Zacatek</label><input type="date" id="issue_start_date" name="issue[start_date]"></p>
+          <p><label for="issue_due_date">Uzavrit do</label><input type="date" id="issue_due_date" name="issue[due_date]"></p>
+          <p><label for="issue_estimated_hours">Odhadovana doba</label><input type="text" id="issue_estimated_hours" name="issue[estimated_hours]"></p>
+          <p><label for="issue_done_ratio">% Hotovo</label><select id="issue_done_ratio" name="issue[done_ratio]"><option>0 %</option></select></p>
+        </div>
+      </div>
+      <div class="splitcontent">
+        <div class="splitcontentleft">
+          <p><label for="issue_custom_field_values_1">Naplanovano na den</label><input type="date" id="issue_custom_field_values_1" name="issue[custom_field_values][1]"></p>
+        </div>
+        <div class="splitcontentright">
+          <p><label for="issue_custom_field_values_2">Zakaznik<span class="required"> *</span></label><input type="text" id="issue_custom_field_values_2" name="issue[custom_field_values][2]"></p>
+        </div>
+      </div>
+    </div>
+    <p class="mw-form-plan" id="mw-form-plan"><label for="my_work_plan_date">Muj plan</label><input type="date" id="my_work_plan_date" name="my_work_plan[date]"><span class="mw-form-plan-chips"><button type="button" class="mw-form-plan-chip">Dnes</button></span></p>
+    <div class="frt-field" data-frt-field="1"><p><label for="friendly_recurrence_mode">Opakovat</label><select id="friendly_recurrence_mode" name="friendly_recurrence[mode]"><option>Neopakovat</option></select></p></div>
+    <div class="fcl fcl-editor" data-fcl-editor="1"><p><label>Checklist</label></p><ul class="fcl-list"></ul><div class="fcl-add-row"><textarea class="fcl-editor-add fcl-add" rows="1" aria-label="Pridat polozku"></textarea></div></div>
+  </div>
+</fieldset>
+<fieldset class="tabular" id="log_time"><legend>Pridat cas</legend>
+  <div class="splitcontent"><div class="splitcontentleft"><p><label for="time_entry_hours">Straveny cas</label><input type="text" id="time_entry_hours" name="time_entry[hours]"> Hodiny</p></div><div class="splitcontentright"><p><label for="time_entry_activity_id">Aktivita</label><select id="time_entry_activity_id" name="time_entry[activity_id]"><option>Realizace</option></select></p></div></div>
+  <p><label for="time_entry_comments">Komentar</label><input type="text" id="time_entry_comments" name="time_entry[comments]"></p>
+</fieldset>
+</div>
+<input type="submit" value="Vytvorit">
+<input type="submit" value="Vytvorit a pokracovat" name="continue">
+</form>
+  </div>
+</div>
+<div id="footer">Powered by Redmine</div>
+<div id="ajax-indicator" style="display:none;"><span>Nacitani...</span></div>
+<div id="ajax-modal" style="display:none;"></div>
+</div>
+</body>
+</html>

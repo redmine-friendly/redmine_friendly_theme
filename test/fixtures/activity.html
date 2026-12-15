@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Aktivita - Demo Projekty</title></head>
+<body class="controller-activity action-index avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="contacts" href="/contacts">Kontakty</a></li>
+    <li><a class="deals" href="/deals">Obchody</a></li>
+    <li><a class="questions" href="/questions">Otazky</a></li>
+    <li><a class="administration" href="/admin">Administrace</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>Aktivita</h1>
+  <div id="main-menu" class="tabs">
+    <ul>
+      <li><a class="projects" href="/projects">Projekty</a></li>
+      <li><a class="activity selected" href="/activity">Aktivita</a></li>
+      <li><a class="issues" href="/issues">Ukoly</a></li>
+      <li><a class="time-entries" href="/time_entries">Straveny cas</a></li>
+      <li><a class="gantt" href="/issues/gantt">Gantt</a></li>
+      <li><a class="calendar" href="/issues/calendar">Kalendar</a></li>
+      <li><a class="news" href="/news">Novinky</a></li>
+      <li><a class="agile" href="/agile">Agile</a></li>
+      <li><a class="contacts" href="/contacts">Kontakty</a></li>
+      <li><a class="deals" href="/deals">Obchody</a></li>
+    </ul>
+  </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"></div></div>
+  <div id="content"><h2>Aktivita</h2></div>
+</div>
+<div id="footer">Powered by Redmine</div>
+</div>
+</body>
+</html>

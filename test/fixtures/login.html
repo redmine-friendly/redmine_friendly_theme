@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-account action-login avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+  </div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="my-page" href="/my/page">Moje stranka</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="help" href="https://www.redmine.org/guide">Napoveda</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>IT</h1>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper"><!-- per-fixture sidebar --></div></div>
+  <div id="content">
+<div id="login-form">
+  <form action="/login" method="post">
+    <table>
+      <tr><td><label for="username">Prihlaseni</label></td><td><input type="text" id="username" name="username"></td></tr>
+      <tr><td><label for="password">Heslo</label></td><td><input type="password" id="password" name="password"></td></tr>
+      <tr><td></td><td><input type="submit" id="login-submit" name="login" value="Prihlasit"></td></tr>
+    </table>
+  </form>
+</div>
+  </div>
+</div>
+<div id="footer">Powered by Redmine</div>
+<div id="ajax-indicator" style="display:none;"><span>Nacitani...</span></div>
+<div id="ajax-modal" style="display:none;"></div>
+</div>
+</body>
+</html>

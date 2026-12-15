@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Projekty - Demo Projekty</title></head>
+<body class="theme-Redmine_friendly has-main-menu controller-projects action-index avatars-off">
+<div id="wrapper">
+<div id="top-menu">
+  <div id="account"><ul>
+    <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+    <li><a class="logout" href="/logout">Odhlaseni</a></li>
+  </ul></div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="projects selected" href="/projects">Projekty</a></li>
+  </ul>
+</div>
+<div id="header">
+  <div id="quick-search"><form action="/search" method="get"><input type="text" name="q" id="q"></form></div>
+  <h1>Redmine - Projekty Demo</h1>
+  <div id="main-menu" class="tabs"><ul>
+    <li><a class="projects selected" href="/projects">Projekty</a></li>
+    <li><a class="activity" href="/activity">Aktivita</a></li>
+  </ul></div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper">
+    <h3>Uzivatelske dotazy</h3>
+    <ul class="queries">
+      <li><a class="query" data-disable-with="Moje projekty" href="/projects?query_id=5">Moje projekty</a></li>
+      <li><a class="query selected" data-disable-with="Moje zalozky" href="/projects?query_id=6">Moje zalozky</a></li>
+    </ul>
+  </div></div>
+  <div id="content">
+<div class="contextual"><a class="icon icon-add" href="/projects/new">Novy projekt</a></div>
+<h2>Projekty</h2>
+<form id="query_form" action="/projects" method="get"><input type="hidden" name="set_filter" value="1"><p class="buttons"><a class="icon icon-reload" href="/projects?set_filter=1&amp;sort="><span class="icon-label">Smazat</span></a></p></form>
+<form data-cm-url="/projects/context_menu" method="post"><input type="hidden" name="back_url" value="/projects?display_type=list">
+<div class="autoscroll">
+<table class="list projects odd-even">
+<thead>
+  <tr><th class="name"><a href="/projects?display_type=list&amp;sort=name">Nazev</a></th><th class="identifier">Identifikator</th><th class="short_description">Kratky popis</th></tr>
+</thead>
+<tbody>
+  <tr id="project-1" class="odd hascontextmenu project root parent public "><td class="name"><a href="/projects/analytika-a-evaluace">Analytika a evaluace</a><span class="icon-only icon-user my-project"><svg class="s18 icon-svg" aria-hidden="true"></svg><span class="icon-label">Moje projekty</span></span></td><td class="identifier">analytika-a-evaluace</td><td class="short_description"><div class="wiki"><p>Projekty a ukoly pro tym Analytiky a Evaluace</p></div></td></tr>
+  <tr id="project-2" class="even hascontextmenu project child leaf public idnt idnt-1"><td class="name"><a href="/projects/analyzy">Analyzy</a></td><td class="identifier">analyzy</td><td class="short_description"></td></tr>
+  <tr id="project-3" class="odd hascontextmenu project child parent public idnt idnt-1"><td class="name"><a href="/projects/it">IT</a><span class="icon-only icon-user my-project"><svg class="s18 icon-svg" aria-hidden="true"></svg><span class="icon-label">Moje projekty</span></span><span class="icon-only icon-bookmarked-project"><svg class="s18 icon-svg" aria-hidden="true"></svg><span class="icon-label">Moje zalozky</span></span></td><td class="identifier">it</td><td class="short_description"><div class="wiki"><p>Interni IT</p></div></td></tr>
+  <tr id="project-4" class="even hascontextmenu project child leaf public idnt idnt-2"><td class="name"><a href="/projects/sprava-site">Sprava site</a></td><td class="identifier">sprava-site</td><td class="short_description"></td></tr>
+  <tr id="project-5" class="odd hascontextmenu project root leaf public "><td class="name"><a href="/projects/hub">HUB</a><span class="icon-only icon-bookmarked-project"><svg class="s18 icon-svg" aria-hidden="true"></svg><span class="icon-label">Moje zalozky</span></span></td><td class="identifier">oec</td><td class="short_description"><div class="wiki"><p>Projekty a ukoly HUB</p></div></td></tr>
+</tbody>
+</table>
+</div>
+</form>
+<span class="pagination"></span>
+  </div>
+</div>
+<div id="footer">Powered by Redmine</div>
+</div>
+</body>
+</html>

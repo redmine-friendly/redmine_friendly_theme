@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+test/smoke/shots/
+test/smoke/params.json
+test/smoke/.pass

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Ukoly - Demo Projekty</title></head>
+<body class="controller-issues action-index avatars-off">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu"></div>
+<div id="top-menu">
+  <div id="account">
+    <ul>
+      <li><a class="my-account" href="/my/account">Muj ucet</a></li>
+      <li><a class="logout" href="/logout">Odhlaseni</a></li>
+    </ul>
+  </div>
+  <div id="loggedas">Prihlasen jako <a href="/users/1" class="user active">Martin Kral</a></div>
+  <ul>
+    <li><a class="home" href="/">Uvodni</a></li>
+    <li><a class="my-page" href="/my/page">Moje stranka</a></li>
+    <li><a class="projects" href="/projects">Projekty</a></li>
+    <li><a class="support" href="/pomoc">Pomoc &amp; Podpora</a></li>
+    <li><a class="help" href="https://www.redmine.org/guide">Napoveda</a></li>
+  </ul>
+</div>
+<div id="header">
+  <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+  <div id="quick-search">
+    <form action="/search" method="get"><label for="q"><a href="/search">Hledat</a>:</label>
+    <input type="text" name="q" id="q" class="small"></form>
+  </div>
+  <h1>IT</h1>
+  <div id="main-menu" class="tabs">
+    <ul>
+      <li><a class="overview" href="/projects/it">Prehled</a></li>
+      <li><a class="issues selected" href="/projects/it/issues">Ukoly</a></li>
+      <li><a id="new-object" class="new-object" href="#"> + </a>
+        <ul class="menu-children">
+          <li><a class="new-issue-sub" href="/projects/it/issues/new">Novy ukol</a></li>
+          <li><a class="new-issue-category" href="/projects/it/issue_categories/new">Nova kategorie</a></li>
+          <li><a class="new-version" href="/projects/it/versions/new">Nova verze</a></li>
+          <li><a class="new-timelog" href="/projects/it/time_entries/new">Pridat cas</a></li>
+          <li><a class="new-news" href="/projects/it/news/new">Pridat novinku</a></li>
+        </ul>
+      </li>
+      <li><a class="calendar" href="/projects/it/issues/calendar">Kalendar</a></li>
+      <li><a class="gantt" href="/projects/it/issues/gantt">Gantt</a></li>
+      <li><a class="agile" href="/projects/it/agile/board">Kanban</a></li>
+      <li><a class="activity" href="/projects/it/activity">Aktivita</a></li>
+      <li><a class="news" href="/projects/it/news">Novinky</a></li>
+      <li><a class="wiki" id="project-wiki" href="/projects/it/wiki">Wiki</a></li>
+      <li><a class="time-entries" href="/projects/it/time_entries">Cas</a></li>
+      <li><a class="settings" href="/projects/it/settings">Nastaveni</a></li>
+      <li><a class="support" href="/projects/it/pomoc">Pomoc &amp; Podpora</a></li>
+    </ul>
+  </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+  <div id="sidebar"><div id="sidebar-wrapper">
+<h3>Ukoly</h3>
+<ul><li><a href="/projects/it/issues?set_filter=1">Zobrazit vsechny ukoly</a></li></ul>
+<h3>Ulozene dotazy</h3>
+<ul class="queries">
+  <li><a class="query" href="/projects/it/issues?query_id=5">Me ukoly</a></li>
+  <li><a class="query selected" href="/projects/it/issues?query_id=7">Po terminu</a></li>
+</ul>
+  </div></div>
+  <div id="content">
+<div class="contextual"><a href="/projects/it/issues/new" class="icon icon-add new-issue">Novy ukol</a></div>
+<h2>Ukoly</h2>
+<form id="query_form" action="/projects/it/issues" method="get"><div id="query_form_with_buttons"></div></form>
+<div class="autoscroll">
+<table class="list issues odd-even">
+<thead><tr>
+  <th class="checkbox hide-when-print"><input type="checkbox" class="toggle-selection"></th>
+  <th class="id">#</th><th class="status">Stav</th><th class="priority">Priorita</th><th class="subject">Predmet</th>
+  <th class="assigned_to">Prirazeno</th><th class="due_date">Uzavrit do</th>
+  <th class="buttons hide-when-print"></th>
+</tr></thead>
+<tbody>
+<tr id="issue-579" class="hascontextmenu odd issue tracker-1 status-1 priority-2 priority-default">
+  <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="579"></td>
+  <td class="id"><a href="/issues/579">579</a></td>
+  <td class="status">Novy</td><td class="priority">Normalni</td>
+  <td class="subject"><a href="/issues/579">test dilci</a></td>
+  <td class="assigned_to"><a class="user active" href="/users/1">Martin Kral</a></td>
+  <td class="due_date">04.09.2026</td>
+  <td class="buttons hide-when-print"><a href="#" class="js-contextmenu">&#8942;</a></td>
+</tr>
+<tr id="issue-575" class="hascontextmenu even issue overdue tracker-1 status-2 priority-2 priority-default">
+  <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="575"></td>
+  <td class="id"><a href="/issues/575">575</a></td>
+  <td class="status">V realizaci</td><td class="priority">Normalni</td>
+  <td class="subject"><a href="/issues/575">Planner omega</a></td>
+  <td class="assigned_to"><a class="user active" href="/users/1">Martin Kral</a></td>
+  <td class="due_date">14.10.2025</td>
+  <td class="buttons hide-when-print"><a href="#" class="js-contextmenu">&#8942;</a></td>
+</tr>
+<tr id="issue-560" class="hascontextmenu odd issue tracker-1 status-2 priority-1 priority-high">
+  <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="560"></td>
+  <td class="id"><a href="/issues/560">560</a></td>
+  <td class="status">V realizaci</td>
+  <td class="priority">Vysoka</td>
+  <td class="subject"><a href="/issues/560">Vypadek VPN</a></td>
+  <td class="assigned_to"><a class="user active" href="/users/2">Jan Mares</a></td>
+  <td class="due_date">10.09.2026</td>
+  <td class="buttons hide-when-print"><a href="#" class="js-contextmenu">&#8942;</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<span class="pagination"><span class="items">(1-2/2)</span></span>
+  </div>
+</div>
+<div id="footer">Powered by Redmine</div>
+<div id="ajax-indicator" style="display:none;"><span>Nacitani...</span></div>
+<div id="ajax-modal" style="display:none;"></div>
+</div>
+</body>
+</html>

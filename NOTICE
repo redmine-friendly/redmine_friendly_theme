@@ -1,0 +1,9 @@
+redmine_friendly_theme
+Copyright (C) 2026 Michael Kalus
+
+Licensed under the GNU General Public License v2 (see LICENSE).
+
+The stylesheets import and extend the stylesheets of Redmine (GPLv2).
+
+fonts/ contains the Figtree typeface, Copyright 2022 The Figtree Project Authors,
+licensed under the SIL Open Font License 1.1 (see fonts/OFL.txt).

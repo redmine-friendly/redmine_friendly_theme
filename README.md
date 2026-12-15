@@ -1,0 +1,121 @@
+# Redmine Friendly Theme
+
+A theme for Redmine 6 that makes Redmine comfortable for people outside IT: a clean modern look, a sidebar navigation, coloured status pills, cards instead of tables on phones. It is pure CSS and JavaScript on top of Redmine core. It never patches core files, needs no plugin and stores nothing in the database.
+
+## Features
+
+- New visual layer for all core pages: issues list, issue detail and form, My page, projects, project overview, calendar, Gantt, activity, search results, administration, login.
+- Left sidebar navigation with projects, bookmarks and saved queries; bottom bar instead of the sidebar on phones.
+- Issue list with status pills, priority marks, assignee avatars and highlighted due dates; issue cards instead of a table below 900 px.
+- Project list as cards with bookmark stars; project overview as a grid of cards.
+- One accent colour and all other colours, radii and fonts are CSS variables (`--rf-*`), so the theme is easy to rebrand.
+- Bundled Figtree font, no external requests (no CDN, no web font service).
+- Progressive enhancement: when the theme script does not load, pages stay fully usable in the classic Redmine look.
+- Texts added by the theme follow the Redmine interface language (English and Czech).
+
+## Requirements
+
+- Redmine 6.0 or newer (developed and tested on 6.0.6 and 6.1.5)
+
+No gems, no migrations and no build step.
+
+## Download
+
+Get the latest release zip (`redmine_friendly_theme-X.Y.Z.zip`) from the [releases page](https://github.com/redmine-friendly/redmine_friendly_theme/releases/latest). The zip contains the directory `redmine_friendly` with the runtime files only (stylesheets, script, fonts). Alternatively clone this repository; a release is a tag `vX.Y.Z`.
+
+## Installation
+
+Redmine picks a theme by its directory name. The directory must be named exactly `redmine_friendly`, and in Redmine 6 themes live in `REDMINE_ROOT/themes/` (not in `public/themes/`).
+
+1. Unpack the release zip into `REDMINE_ROOT/themes/`, or clone the repository under the right name:
+
+   ```sh
+   cd REDMINE_ROOT/themes
+   git clone https://github.com/redmine-friendly/redmine_friendly_theme.git redmine_friendly
+   ```
+
+2. Precompile assets if your installation does so (a production installation normally does):
+
+   ```sh
+   bundle exec rake assets:precompile RAILS_ENV=production
+   ```
+
+3. Restart Redmine.
+
+## Activation
+
+1. Sign in as an administrator.
+2. Go to Administration > Settings > Display.
+3. Choose **Redmine friendly** in the *Theme* field and save.
+
+The theme applies to all users at once.
+
+## Configuration
+
+The theme has no settings screen. Colours and other tokens are CSS variables with the `--rf-` prefix, defined in `:root` at the top of `stylesheets/application.css`. Override only the ones you want to change in a stylesheet that loads after the theme:
+
+```css
+:root {
+  --rf-accent: #0d9488;       /* brand colour */
+  --rf-accent-soft: #ccfbf1;
+
+  --rf-st1-fg: #0369a1; --rf-st1-bg: #e0f2fe; /* New */
+  --rf-st2-fg: #0d9488; --rf-st2-bg: #ccfbf1; /* In Progress */
+  --rf-st3-fg: #b45309; --rf-st3-bg: #fef3c7; /* Feedback */
+  --rf-st4-fg: #15803d; --rf-st4-bg: #dcfce7; /* Resolved */
+  --rf-st5-fg: #64748b; --rf-st5-bg: #f1f5f9; /* Closed and others */
+  --rf-err-fg: #dc2626; --rf-err-bg: #fee2e2; /* Rejected, errors */
+}
+```
+
+Editing `application.css` directly works too, but the change is lost with the next update of the theme.
+
+### Status colours
+
+Which colour a status gets is decided in two places, because Redmine exposes different data on different pages:
+
+| Where | Decided by | Default mapping |
+|---|---|---|
+| Issue list, calendar | status ID (row class `status-N`) | 1 New blue, 2 In Progress indigo, 4 Feedback amber, 3 Resolved green, 6 Rejected red, 5 and others grey |
+| Search results | beginning of the status name (English or Czech) | the same colours by name |
+
+The IDs match the default Redmine data. For your own statuses add a rule after the theme:
+
+```css
+/* issue list and calendar: status with ID 7 in amber */
+html.rf tr.issue.status-7 td.status[data-rf-st]::before,
+.cal div.issue.status-7 { background: var(--rf-st3-bg); color: var(--rf-st3-fg); }
+
+/* search results: status whose name starts with "Testing" in amber */
+#search-results .rf-st[data-rf-st^="Testing" i] { background: var(--rf-st3-bg); color: var(--rf-st3-fg); }
+```
+
+## Upgrading
+
+Replace the `themes/redmine_friendly` directory with the new version, precompile assets again and restart Redmine.
+
+## Uninstalling
+
+Choose another theme in Administration > Settings > Display, delete `themes/redmine_friendly`, precompile assets and restart. The theme leaves no data behind.
+
+## How it works
+
+- Redmine 6 lets a theme's `application.css` and `responsive.css` replace the core files of the same name. Both theme files therefore start with `@import url(/application.css);` and `@import url(/responsive.css);`, which the asset pipeline rewrites to the fingerprinted core files during precompilation. Do not remove these lines: without them pages render with no core styles.
+- `javascripts/theme.js` adds the class `rf` to `<html>` on its first line and all layout changes are gated by that class. If the script does not run, nothing is hidden or moved.
+- The script consists of independent modules (navigation, issue list, issue detail, issue form, My page, projects, mobile bar). A module that fails does not stop the others.
+- The stylesheets and the script are plain files: vanilla CSS and ES2020, no transpiler, no bundler.
+
+## Development
+
+Tests run in Node.js (20 or newer) with jsdom against static HTML fixtures of Redmine pages filled with demo data:
+
+```sh
+npm install
+npm test
+```
+
+`test/smoke/` holds an optional Playwright smoke test for a running instance.
+
+## License
+
+GNU General Public License v2, see `LICENSE`. The bundled Figtree font is licensed under the SIL Open Font License 1.1, see `fonts/OFL.txt`. Copyright notice in `NOTICE`.

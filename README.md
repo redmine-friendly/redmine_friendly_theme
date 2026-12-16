@@ -13,6 +13,17 @@ A clean, modern theme for Redmine 6 with sidebar navigation, coloured status pil
 
 It makes Redmine comfortable for people outside IT. It is pure CSS and JavaScript on top of Redmine core: it never patches core files, needs no plugin and stores nothing in the database.
 
+![Issue list with sidebar navigation, coloured status pills, assignee avatars and highlighted due dates](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-list.png)
+
+<details>
+<summary>The same list on a phone</summary>
+
+<img alt="Issue list on a phone: issues as cards and a navigation bar at the bottom" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-cards-phone.png" width="320">
+
+</details>
+
+The picture uses demo data and the [Redmine Friendly Support](https://github.com/redmine-friendly/redmine_friendly_support) plugin, which adds the "Add task" row.
+
 ## Features
 
 - New visual layer for all core pages: issues list, issue detail and form, My page, projects, project overview, calendar, Gantt, activity, search results, administration, login.

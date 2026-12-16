@@ -153,16 +153,31 @@ test('the width toggle can actually lift every reading-width cap', () => {
   );
 });
 
-test('injected accessible names and tooltips are Czech, not English fallbacks', () => {
-  const d = loadPage('issues_index').window.document;
-  const btn = d.querySelector('#header button.rf-width-toggle');
-  assert.equal(btn.getAttribute('aria-label'), 'Šířka obsahu');
-  assert.equal(btn.title, 'Šířka obsahu: pohodlná');
-  assert.equal(d.querySelector('#rf-mobilebar').getAttribute('aria-label'), 'Mobilní navigace');
+test('injected accessible names and tooltips follow the interface language', () => {
+  const texts = (lang) => {
+    const d = loadPage('issues_index', { before: (w) => w.document.documentElement.setAttribute('lang', lang) }).window.document;
+    const btn = d.querySelector('#header button.rf-width-toggle');
+    return [btn.getAttribute('aria-label'), btn.title, d.querySelector('#rf-mobilebar').getAttribute('aria-label'),
+      d.querySelector('.rf-qt-btn span').textContent];
+  };
+  assert.deepEqual(texts('cs'), ['Šířka obsahu', 'Šířka obsahu: pohodlná', 'Mobilní navigace', 'Filtry a možnosti']);
+  const english = ['Content width', 'Content width: comfortable', 'Mobile navigation', 'Filters and options'];
+  assert.deepEqual(texts('en'), english);
+  assert.deepEqual(texts('de'), english, 'other languages get English');
+});
+
+test('My page greeting and date are English in the English interface', () => {
+  const d = loadPage('my_page', { before: (w) => w.document.documentElement.setAttribute('lang', 'en') }).window.document;
+  assert.match(d.querySelector('.rf-greeting-title').textContent, /^Good (morning|afternoon|evening), /);
+  assert.match(d.querySelector('.rf-greeting-sub').textContent, /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, /);
+});
+
+test('every Czech text in theme.js has an English counterpart', () => {
   const src = readFileSync(new URL('../javascripts/theme.js', import.meta.url), 'utf8');
-  for (const en of ["'Help'", "'Add'", "'Mobile'", 'Content width']) {
-    assert.ok(!src.includes(en), `English label ${en} left in theme.js`);
-  }
+  const rest = src.replace(/^\s*\/\/.*$/gm, '')
+    .replace(/tr2\('(?:[^'\\]|\\.)*',\s*(?:'(?:[^'\\]|\\.)*'|root\.getAttribute\('lang'\) \|\| 'en')\)/g, '');
+  const left = (rest.match(/'(?:[^'\\\n]|\\.)*'/g) || []).filter((t) => /\\u0(?:0[c-f][0-9a-f]|1[0-7][0-9a-f])/i.test(t));
+  assert.deepEqual(left, [], 'wrap the text in tr2(cs, en)');
 });
 
 test('reduced motion drops transitions but keeps the rf-reveal failsafe animation', () => {

@@ -36,6 +36,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // Texts added by the theme: Czech in the Czech interface, English in every other language.
+  var CS = /^cs/i.test(root.getAttribute('lang') || '');
+  function tr2(cs, en) { return CS ? cs : en; }
   var rfOvRolesSeq = 0;
 
   var ICONS = {
@@ -91,6 +94,7 @@
     return AV_PALETTE[h % AV_PALETTE.length];
   }
   function subLabel(n) {
+    if (!CS) return n + (n === 1 ? ' subproject' : ' subprojects');
     return n === 1 ? '1 podprojekt' : (n >= 2 && n <= 4) ? n + ' podprojekty' : n + ' podprojekt' + String.fromCharCode(367);
   }
   function subKey(href) {
@@ -292,9 +296,9 @@
     var proj = slug ? '/projects/' + slug : null;
     var navLang = root.getAttribute('lang') || '';
     var NAV_DEFAULT = {
-      home: 'Moje str\u00e1nka', issues: '\u00dakoly', kanban: 'Kanban',
-      calendar: 'Kalend\u00e1\u0159', gantt: 'Gantt\u016fv diagram',
-      overview: 'P\u0159ehled projektu', projects: 'Projekty'
+      home: tr2('Moje str\u00e1nka', 'My page'), issues: tr2('\u00dakoly', 'Issues'), kanban: 'Kanban',
+      calendar: tr2('Kalend\u00e1\u0159', 'Calendar'), gantt: tr2('Gantt\u016fv diagram', 'Gantt'),
+      overview: tr2('P\u0159ehled projektu', 'Overview'), projects: tr2('Projekty', 'Projects')
     };
     function navLabel(key, live) {
       var storeKey = 'rf.navLabel.' + navLang + '.' + key;
@@ -520,11 +524,11 @@
     if (!sidebar || !header || (!overview && !slug)) return false;
     var bar = el('nav');
     bar.id = 'rf-projectnav';
-    bar.setAttribute('aria-label', 'Sekce projektu');
+    bar.setAttribute('aria-label', tr2('Sekce projektu', 'Project sections'));
     var primary = el('div', 'rf-projectnav-primary');
     var more = el('details', 'rf-more');
-    var summary = el('summary', 'rf-projectnav-chip', '\u2026 V\u00edce');
-    summary.setAttribute('aria-label', 'Dal\u0161\u00ed sekce projektu');
+    var summary = el('summary', 'rf-projectnav-chip', tr2('\u2026 V\u00edce', '\u2026 More'));
+    summary.setAttribute('aria-label', tr2('Dal\u0161\u00ed sekce projektu', 'More project sections'));
     var overflow = el('div', 'rf-projectnav-overflow');
     more.appendChild(summary); more.appendChild(overflow);
     var groups = {}, settings;
@@ -532,12 +536,12 @@
     if (slug && !overview) {
       var projectRoot = '/projects/' + slug;
       var synthetic = [
-        ['overview', projectRoot, '\u0050\u0159ehled'],
-        ['issues', projectRoot + '/issues', '\u00dakoly'],
-        ['activity', projectRoot + '/activity', 'Aktivita'],
-        ['calendar', projectRoot + '/issues/calendar', 'Kalend\u00e1\u0159'],
-        ['gantt', projectRoot + '/issues/gantt', 'Gantt\u016fv diagram'],
-        ['settings', projectRoot + '/settings', 'Nastaven\u00ed']
+        ['overview', projectRoot, tr2('P\u0159ehled', 'Overview')],
+        ['issues', projectRoot + '/issues', tr2('\u00dakoly', 'Issues')],
+        ['activity', projectRoot + '/activity', tr2('Aktivita', 'Activity')],
+        ['calendar', projectRoot + '/issues/calendar', tr2('Kalend\u00e1\u0159', 'Calendar')],
+        ['gantt', projectRoot + '/issues/gantt', tr2('Gantt\u016fv diagram', 'Gantt')],
+        ['settings', projectRoot + '/settings', tr2('Nastaven\u00ed', 'Settings')]
       ];
       if (globalKanban()) synthetic.splice(2, 0, ['agile', projectRoot + '/agile/board', 'Agile']);
       synthetic.forEach(function (item) {
@@ -681,7 +685,7 @@
     })[0];
     if (on) {
       if (cur) return;
-      section = section || favSection(sidebar, /^cs/i.test(root.lang || '') ? 'Z\u00e1lo\u017eky' : 'Bookmarks');
+      section = section || favSection(sidebar, tr2('Z\u00e1lo\u017eky', 'Bookmarks'));
       var name = link.textContent.trim();
       section.appendChild(favLink(link.getAttribute('href'), name)).title = name;
     } else if (cur) {
@@ -699,9 +703,7 @@
       qs.insertBefore(icon, qs.firstChild);
     }
     var input = $('#q', qs);
-    if (input) input.setAttribute('placeholder', /^cs/i.test(root.lang || '')
-      ? 'Hledat \u00fakol nebo projekt\u2026'
-      : 'Search issue or project\u2026');
+    if (input) input.setAttribute('placeholder', tr2('Hledat \u00fakol nebo projekt\u2026', 'Search issue or project\u2026'));
     return true;
   });
 
@@ -843,7 +845,7 @@
         var details = $('details.rf-adv', form);
         if (!details) {
           details = el('details', 'rf-adv');
-          details.appendChild(el('summary', null, 'Dal\u0161\u00ed mo\u017enosti'));
+          details.appendChild(el('summary', null, tr2('Dal\u0161\u00ed mo\u017enosti', 'More options')));
         }
         $$('p, .frt-field', allAttr).forEach(function (n) {
           var b = blk(n);
@@ -940,10 +942,10 @@
     if (!myPage || !loggedAs) return false;
     var first = currentUserFirst(loggedAs);
     var h = new Date().getHours();
-    var word = h < 10 ? 'Dobr\u00e9 r\u00e1no' : h < 18 ? 'Dobr\u00fd den' : 'Dobr\u00fd ve\u010der';
+    var word = h < (CS ? 10 : 12) ? tr2('Dobr\u00e9 r\u00e1no', 'Good morning') : h < 18 ? tr2('Dobr\u00fd den', 'Good afternoon') : tr2('Dobr\u00fd ve\u010der', 'Good evening');
     var g = el('div', 'rf-greeting');
     g.appendChild(el('div', 'rf-greeting-title', word + ', ' + first + ' \ud83d\udc4b'));
-    var today = new Date().toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var today = new Date().toLocaleDateString(tr2('cs-CZ', 'en'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     g.appendChild(el('div', 'rf-greeting-sub', today));
     myPage.parentNode.insertBefore(g, myPage);
     var mark = function () { $$('#my-page table.list.issues').forEach(function (t) { markIssueTable(t); }); };
@@ -963,7 +965,7 @@
       var btn = el('button', 'rf-tree-toggle');
       btn.type = 'button';
       btn.setAttribute('aria-expanded', 'true');
-      btn.setAttribute('aria-label', 'Podprojekty');
+      btn.setAttribute('aria-label', tr2('Podprojekty', 'Subprojects'));
       btn.addEventListener('click', function () {
         var open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', String(open));
@@ -1028,7 +1030,7 @@
       b.classList.toggle('rf-proj-star-on', !!on);
       if (b.tagName !== 'BUTTON') return;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.title = on ? 'Odebrat ze z\u00e1lo\u017eek' : 'P\u0159idat do z\u00e1lo\u017eek';
+      b.title = on ? tr2('Odebrat ze z\u00e1lo\u017eek', 'Remove bookmark') : tr2('P\u0159idat do z\u00e1lo\u017eek', 'Add bookmark');
     }
     function starClick(e) {
       var b = this, was = b.classList.contains('rf-proj-star-on');
@@ -1050,7 +1052,7 @@
         })
         .catch(function () {
           starSet(b, was);
-          var a = el('div', 'flash error rf-proj-alert', 'Z\u00e1lo\u017eku se nepoda\u0159ilo zm\u011bnit. Zkuste to pros\u00edm znovu.');
+          var a = el('div', 'flash error rf-proj-alert', tr2('Z\u00e1lo\u017eku se nepoda\u0159ilo zm\u011bnit. Zkuste to pros\u00edm znovu.', 'The bookmark could not be changed. Please try again.'));
           a.setAttribute('role', 'alert');
           index.parentNode.insertBefore(a, index);
         })
@@ -1068,7 +1070,7 @@
         var star = el(live ? 'button' : 'span', 'rf-proj-star');
         if (live) {
           star.type = 'button';
-          star.setAttribute('aria-label', 'Z\u00e1lo\u017eka ' + rootLink.textContent.trim());
+          star.setAttribute('aria-label', tr2('Z\u00e1lo\u017eka ', 'Bookmark ') + rootLink.textContent.trim());
           star.setAttribute('data-url', rootLink.getAttribute('href') + '/bookmark');
           star.addEventListener('click', starClick);
         } else star.setAttribute('aria-hidden', 'true');
@@ -1098,7 +1100,7 @@
     var btn = el('button', 'rf-qt-btn');
     btn.setAttribute('aria-controls', box.id);
     btn.appendChild(svg('filter', 15));
-    btn.appendChild(el('span', null, 'Filtry a mo\u017enosti'));
+    btn.appendChild(el('span', null, tr2('Filtry a mo\u017enosti', 'Filters and options')));
     var n = btn.appendChild(el('span', 'rf-qt-n'));
     function count() {
       var c = $$('#filters-table input:checked', form).length;
@@ -1155,7 +1157,7 @@
       var now = new Date(), u = new URL(ref.href, window.location.href);
       u.searchParams.set('month', now.getMonth() + 1);
       u.searchParams.set('year', now.getFullYear());
-      var t = head.appendChild(el('a', 'rf-cal-today', 'Dnes'));
+      var t = head.appendChild(el('a', 'rf-cal-today', tr2('Dnes', 'Today')));
       t.href = u.pathname + u.search;
     }
     var btn = $('#content button.rf-qt-btn');
@@ -1273,13 +1275,13 @@
       var pct = Math.round(closed / total * 100);
       var prog = el('div', 'rf-ov-progress');
       prog.appendChild(el('div', 'rf-ov-progress-label',
-        open + ' otev\u0159en\u00FDch / ' + total + ' celkem'));
+        open + tr2(' otev\u0159en\u00fdch / ', ' open / ') + total + tr2(' celkem', ' total')));
       var track = el('div', 'rf-ov-track');
       track.setAttribute('role', 'progressbar');
       track.setAttribute('aria-valuenow', String(pct));
       track.setAttribute('aria-valuemin', '0');
       track.setAttribute('aria-valuemax', '100');
-      track.setAttribute('aria-label', 'Hotovo ' + pct + '%');
+      track.setAttribute('aria-label', tr2('Hotovo ', 'Done ') + pct + '%');
       var fill = el('div', 'rf-ov-fill');
       fill.style.width = pct + '%';
       track.appendChild(fill);
@@ -1301,7 +1303,7 @@
       if (order.length) {
         var mcard = el('div', 'rf-ov-card');
         var mhead = el('div', 'rf-ov-card-head');
-        mhead.appendChild(doc.createTextNode('\u010Clenov\u00E9 t\u00FDmu '));
+        mhead.appendChild(doc.createTextNode(tr2('\u010clenov\u00e9 t\u00fdmu ', 'Team members ')));
         mhead.appendChild(el('span', 'rf-ov-count', String(order.length)));
         mcard.appendChild(mhead);
         var avs = el('div', 'rf-ov-avatars');
@@ -1334,7 +1336,7 @@
             moreBtn.type = 'button';
             moreBtn.setAttribute('aria-expanded', 'false');
             moreBtn.setAttribute('aria-controls', roles.id);
-            moreBtn.setAttribute('aria-label', 'Zobrazit v\u0161echny \u010Dleny');
+            moreBtn.setAttribute('aria-label', tr2('Zobrazit v\u0161echny \u010dleny', 'Show all members'));
             roles.hidden = true;
             moreBtn.addEventListener('click', function () {
               var open = roles.hidden;
@@ -1360,7 +1362,7 @@
         var subCounts = null, dataNode = $('script[data-rf-subproject-counts]');
         if (dataNode) { try { subCounts = JSON.parse(dataNode.textContent); } catch (e) { subCounts = null; } }
         var scard = el('div', 'rf-ov-card');
-        scard.appendChild(el('div', 'rf-ov-card-head', 'Podprojekty'));
+        scard.appendChild(el('div', 'rf-ov-card-head', tr2('Podprojekty', 'Subprojects')));
         var list = el('div', 'rf-ov-sublist');
         links.forEach(function (a) {
           var row = el('a', 'rf-ov-subitem');
@@ -1406,7 +1408,7 @@
     var summary = el('summary', 'rf-user-link rf-help-summary');
     while (link.firstChild) summary.appendChild(link.firstChild);
     var label = (link.getAttribute('title') || summary.textContent || '').trim();
-    summary.setAttribute('aria-label', label || coreHelp.textContent.trim() || 'N\u00e1pov\u011bda');
+    summary.setAttribute('aria-label', label || coreHelp.textContent.trim() || tr2('N\u00e1pov\u011bda', 'Help'));
     details.appendChild(summary);
 
     var box = el('div', 'rf-help-items');
@@ -1475,7 +1477,7 @@
     var details = el('details', 'rf-new');
     var summary = el('summary', 'rf-new-summary');
     summary.appendChild(svg('plus', 14));
-    summary.setAttribute('aria-label', (trigger.getAttribute('title') || '').trim() || 'P\u0159idat');
+    summary.setAttribute('aria-label', (trigger.getAttribute('title') || '').trim() || tr2('P\u0159idat', 'Add'));
     details.appendChild(summary);
     details.appendChild(box);
     if (primary && primary.parentNode === header) header.insertBefore(details, primary.nextSibling);
@@ -1498,9 +1500,9 @@
     function sync() {
       var wide = root.classList.contains('rf-wide');
       btn.setAttribute('aria-pressed', wide ? 'true' : 'false');
-      var w = '\u0160\u00ed\u0159ka obsahu';
+      var w = tr2('\u0160\u00ed\u0159ka obsahu', 'Content width');
       btn.setAttribute('aria-label', w);
-      btn.title = w + (wide ? ': pln\u00e1' : ': pohodln\u00e1');
+      btn.title = w + (wide ? tr2(': pln\u00e1', ': full') : tr2(': pohodln\u00e1', ': comfortable'));
     }
     sync();
     btn.addEventListener('click', function () {
@@ -1555,7 +1557,7 @@
     ];
     var bar = el('nav', 'rf-mobilebar');
     bar.id = 'rf-mobilebar';
-    bar.setAttribute('aria-label', 'Mobiln\u00ed navigace');
+    bar.setAttribute('aria-label', tr2('Mobiln\u00ed navigace', 'Mobile navigation'));
     var added = 0;
     DEFS.forEach(function (def) {
       var src = $(def[0]);
@@ -1570,7 +1572,7 @@
       var label = src ? src.textContent.trim() : target ? target.label : side ? side.textContent : '';
       if (!label) {
         try { label = localStorage.getItem('rf.navLabel.' + (root.lang || '') + '.' + key); } catch (e) {}
-        label = label || (key === 'issues' ? '\u00dakoly' : key === 'calendar' ? 'Kalend\u00e1\u0159' : 'Kanban');
+        label = label || (key === 'issues' ? tr2('\u00dakoly', 'Issues') : key === 'calendar' ? tr2('Kalend\u00e1\u0159', 'Calendar') : 'Kanban');
       }
       a.className = def[1] === 'plus' ? 'rf-mob-item rf-mob-new' : 'rf-mob-item';
       a.setAttribute('aria-label', label);
@@ -1618,14 +1620,14 @@
 
     function relTime(date) {
       var s = (Date.now() - date.getTime()) / 1000;
-      if (s < 45) return 'pr\u00e1v\u011b te\u010f';
-      if (s < 90) return 'p\u0159ed minutou';
-      if (s < 2700) return 'p\u0159ed ' + Math.round(s / 60) + ' minutami';
-      if (s < 5400) return 'p\u0159ed hodinou';
-      if (s < 79200) return 'p\u0159ed ' + Math.round(s / 3600) + ' hodinami';
-      if (s < 129600) return 'v\u010dera';
-      if (s < 2592000) return 'p\u0159ed ' + Math.round(s / 86400) + ' dny';
-      return date.toLocaleDateString('cs-CZ');
+      if (s < 45) return tr2('pr\u00e1v\u011b te\u010f', 'just now');
+      if (s < 90) return tr2('p\u0159ed minutou', 'a minute ago');
+      if (s < 2700) return tr2('p\u0159ed ', '') + Math.round(s / 60) + tr2(' minutami', ' minutes ago');
+      if (s < 5400) return tr2('p\u0159ed hodinou', 'an hour ago');
+      if (s < 79200) return tr2('p\u0159ed ', '') + Math.round(s / 3600) + tr2(' hodinami', ' hours ago');
+      if (s < 129600) return tr2('v\u010dera', 'yesterday');
+      if (s < 2592000) return tr2('p\u0159ed ', '') + Math.round(s / 86400) + tr2(' dny', ' days ago');
+      return date.toLocaleDateString(tr2('cs-CZ', root.getAttribute('lang') || 'en'));
     }
 
     function relTimes() {
@@ -1729,7 +1731,7 @@
       if (host) host.appendChild(box);
       else if (composer) composer.parentNode.insertBefore(box, composer);
       else ($('.rf-drawer-scroll', panel) || $('.rf-drawer-inner', panel) || panel).appendChild(box);
-      box.textContent = i18n.saveError || 'Nepoda\u0159ilo se ulo\u017eit. Zkuste to pros\u00edm znovu.';
+      box.textContent = i18n.saveError || tr2('Nepoda\u0159ilo se ulo\u017eit. Zkuste to pros\u00edm znovu.', 'Could not save. Please try again.');
     }
 
     function submitComment(id, form) {

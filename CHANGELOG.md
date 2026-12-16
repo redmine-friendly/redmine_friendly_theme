@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-16
+
+### Fixed
+
+- Texts added by the theme (navigation, menus, the greeting and date on My page, project cards, times in the issue panel) were in Czech in every language. They are now in Czech in the Czech interface and in English in all other languages.
+
 ## [0.11.0] - 2026-12-16
 
 ### Changed

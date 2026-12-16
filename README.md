@@ -1,6 +1,17 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-dark.svg">
+  <img alt="Redmine Friendly" src="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-light.svg" width="260">
+</picture>
+
 # Redmine Friendly Theme
 
-A theme for Redmine 6 that makes Redmine comfortable for people outside IT: a clean modern look, a sidebar navigation, coloured status pills, cards instead of tables on phones. It is pure CSS and JavaScript on top of Redmine core. It never patches core files, needs no plugin and stores nothing in the database.
+A clean, modern theme for Redmine 6 with sidebar navigation, coloured status pills and issue cards on phones.
+
+[![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_theme?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_theme/releases/latest)
+![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+[![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_theme?color=52647A)](LICENSE)
+
+It makes Redmine comfortable for people outside IT. It is pure CSS and JavaScript on top of Redmine core: it never patches core files, needs no plugin and stores nothing in the database.
 
 ## Features
 
@@ -107,11 +118,11 @@ None of these is required; the theme styles them when they are installed.
 - [additional_tags](https://github.com/alphanodes/additional_tags) (with [additionals](https://github.com/alphanodes/additionals)): issue tags are shown as pills in the issue list and on the issue page.
 - [redmine_searchable_selectbox](https://github.com/farend/redmine_searchable_selectbox): searchable select boxes follow the colours and shapes of the theme.
 
-## Upgrading
+## Upgrade
 
 Replace the `themes/redmine_friendly` directory with the new version, precompile assets again and restart Redmine.
 
-## Uninstalling
+## Uninstallation
 
 Choose another theme in Administration > Settings > Display, delete `themes/redmine_friendly`, precompile assets and restart. The theme leaves no data behind.
 
@@ -121,6 +132,16 @@ Choose another theme in Administration > Settings > Display, delete `themes/redm
 - `javascripts/theme.js` adds the class `rf` to `<html>` on its first line and all layout changes are gated by that class. If the script does not run, nothing is hidden or moved.
 - The script consists of independent modules (navigation, issue list, issue detail, issue form, My page, projects, mobile bar). A module that fails does not stop the others.
 - The stylesheets and the script are plain files: vanilla CSS and ES2020, no transpiler, no bundler.
+
+## Related projects
+
+- [Redmine Friendly Support](https://github.com/redmine-friendly/redmine_friendly_support): the companion plugin, meant to be installed together with the theme (see [Companion plugin](#companion-plugin)).
+- [redmine_ckeditor5](https://github.com/redmine-friendly/redmine_ckeditor5): the recommended WYSIWYG editor (see [Recommended editor](#recommended-editor)).
+- [Redmine Friendly Checklists](https://github.com/redmine-friendly/redmine_friendly_checklists): issue checklists.
+- [Redmine Friendly My Work](https://github.com/redmine-friendly/redmine_friendly_my_work): a personal workspace.
+- [Redmine Friendly Recurring Tasks](https://github.com/redmine-friendly/redmine_friendly_recurring_tasks): recurring issues.
+
+The last three are independent plugins that work with any theme.
 
 ## Development
 
@@ -133,6 +154,14 @@ npm test
 
 `test/smoke/` holds an optional Playwright smoke test for a running instance.
 
+## Contributing
+
+Bug reports and ideas are welcome in [issues](https://github.com/redmine-friendly/redmine_friendly_theme/issues). Please read the [contributing guide](https://github.com/redmine-friendly/.github/blob/main/CONTRIBUTING.md) first.
+
 ## License
 
 GNU General Public License v2, see `LICENSE`. The bundled Figtree font is licensed under the SIL Open Font License 1.1, see `fonts/OFL.txt`. Copyright notice in `NOTICE`.
+
+---
+
+Part of the [Redmine Friendly](https://github.com/redmine-friendly) ecosystem.

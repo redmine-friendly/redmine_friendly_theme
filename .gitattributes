@@ -3,3 +3,5 @@ package.json export-ignore
 package-lock.json export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
+AGENTS.md export-ignore
+CLAUDE.md export-ignore

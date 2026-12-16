@@ -15,14 +15,22 @@ It makes Redmine comfortable for people outside IT. It is pure CSS and JavaScrip
 
 ![Issue list with sidebar navigation, coloured status pills, assignee avatars and highlighted due dates](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-list.png)
 
-<details>
-<summary>The same list on a phone</summary>
+<table>
+  <tr>
+    <td width="33%"><a href="https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md#issue-detail"><img alt="Issue detail with properties, description and related issues" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-detail.png"></a><br>Issue detail</td>
+    <td width="33%"><a href="https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md#issue-form"><img alt="Issue edit form with the properties in a panel on the right" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-form.png"></a><br>Issue form</td>
+    <td width="33%"><a href="https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md#my-page"><img alt="My page with a greeting and lists of issues in cards" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/my-page.png"></a><br>My page</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md#projects"><img alt="Project list as three cards with bookmark stars" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/projects.png"></a><br>Projects</td>
+    <td width="33%"><a href="https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md#project-overview"><img alt="Project overview with a progress bar, team members and subprojects" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/project-overview.png"></a><br>Project overview</td>
+    <td width="33%"><a href="https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md#calendar"><img alt="Month calendar with issues coloured by status" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/calendar.png"></a><br>Calendar</td>
+  </tr>
+</table>
 
-<img alt="Issue list on a phone: issues as cards and a navigation bar at the bottom" src="https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-cards-phone.png" width="320">
+Click a picture to enlarge it. [All screenshots](https://github.com/redmine-friendly/redmine_friendly_theme/blob/main/docs/screenshots.md) also show the Gantt chart, search, administration, login and the phone layout.
 
-</details>
-
-The picture uses demo data and the [Redmine Friendly Support](https://github.com/redmine-friendly/redmine_friendly_support) plugin, which adds the "Add task" row.
+The pictures show the theme alone, without any plugin, with demo data.
 
 ## Features
 

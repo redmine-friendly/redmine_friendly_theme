@@ -90,11 +90,22 @@ html.rf tr.issue.status-7 td.status[data-rf-st]::before,
 #search-results .rf-st[data-rf-st^="Testing" i] { background: var(--rf-st3-bg); color: var(--rf-st3-fg); }
 ```
 
+## Companion plugin
+
+The theme works on its own, but it is meant to be installed together with [Redmine Friendly Support](https://github.com/redmine-friendly/redmine_friendly_support). A theme can only change how pages look; the plugin adds what needs a server: the quick issue popup behind the "New issue" button, the issue detail drawer, inline editing, pinned issues and live search. Without the plugin these places fall back to the standard Redmine behaviour and nothing breaks.
+
 ## Recommended editor
 
 For WYSIWYG editing the recommended editor is CKEditor 5 from the plugin [redmine_ckeditor5](https://github.com/redmine-friendly/redmine_ckeditor5) (needs Redmine 6.1 or newer). The theme styles its toolbar, panels and content, so the editor matches the rest of the page and the text looks the same while editing and after saving. The plugin's "UI color" setting has no effect with this theme; change the editor colours through the `--rf-*` variables instead.
 
 The theme does not depend on it: the standard Redmine text formatting (CommonMark, Textile) works as well.
+
+## Works well with
+
+None of these is required; the theme styles them when they are installed.
+
+- [additional_tags](https://github.com/alphanodes/additional_tags) (with [additionals](https://github.com/alphanodes/additionals)): issue tags are shown as pills in the issue list and on the issue page.
+- [redmine_searchable_selectbox](https://github.com/farend/redmine_searchable_selectbox): searchable select boxes follow the colours and shapes of the theme.
 
 ## Upgrading
 

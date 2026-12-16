@@ -22,7 +22,7 @@
     color: var(--rf-text-3); font-size: 9.5px; font-weight: 600;
     min-width: 44px; min-height: 44px; justify-content: center;
   }
-  a.rf-mob-item.rf-active, a.rf-mob-item:hover { color: var(--rf-accent); }
+  a.rf-mob-item.rf-active, a.rf-mob-item:hover { color: var(--rf-link); }
   a.rf-mob-new {
     width: 44px; height: 44px; border-radius: 50%; background: var(--rf-accent);
     color: var(--rf-on-accent); margin-top: -18px; box-shadow: var(--rf-shadow-accent);

@@ -190,3 +190,8 @@ test('colors live in --rf-* tokens only (no hex/rgb outside :root)', () => {
     assert.deepEqual(hits, [], `${f}: hardcoded colors ${hits.join(' ')}`);
   }
 });
+
+test('wiki text wraps long strings without spaces', () => {
+  const css = readFileSync(new URL('../stylesheets/application.css', import.meta.url), 'utf8');
+  assert.match(css, /^div\.wiki \{ overflow-wrap: break-word; \}$/m);
+});

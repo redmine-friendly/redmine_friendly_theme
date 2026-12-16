@@ -19,7 +19,7 @@ It makes Redmine comfortable for people outside IT. It is pure CSS and JavaScrip
 - Left sidebar navigation with projects, bookmarks and saved queries; bottom bar instead of the sidebar on phones.
 - Issue list with status pills, priority marks, assignee avatars and highlighted due dates; issue cards instead of a table below 900 px.
 - Project list as cards with bookmark stars; project overview as a grid of cards.
-- One accent colour and all other colours, radii and fonts are CSS variables (`--rf-*`), so the theme is easy to rebrand.
+- All colours, radii and fonts are CSS variables (`--rf-*`), so the theme is easy to rebrand.
 - Bundled Figtree font, no external requests (no CDN, no web font service).
 - Progressive enhancement: when the theme script does not load, pages stay fully usable in the classic Redmine look.
 - Texts added by the theme follow the Redmine interface language (English and Czech).
@@ -67,8 +67,12 @@ The theme has no settings screen. Colours and other tokens are CSS variables wit
 
 ```css
 :root {
-  --rf-accent: #0d9488;       /* brand colour */
-  --rf-accent-soft: #ccfbf1;
+  --rf-accent: #0d9488;       /* buttons, active items, focus */
+  --rf-accent-hover: #0f766e;
+  --rf-accent-soft: #ccfbf1;  /* background of active items */
+  --rf-accent-border: #99e2d8;
+  --rf-link: #0f766e;         /* links and hovered text */
+  --rf-link-hover: #115e59;
 
   --rf-st1-fg: #0369a1; --rf-st1-bg: #e0f2fe; /* New */
   --rf-st2-fg: #0d9488; --rf-st2-bg: #ccfbf1; /* In Progress */
@@ -87,7 +91,7 @@ Which colour a status gets is decided in two places, because Redmine exposes dif
 
 | Where | Decided by | Default mapping |
 |---|---|---|
-| Issue list, calendar | status ID (row class `status-N`) | 1 New blue, 2 In Progress indigo, 4 Feedback amber, 3 Resolved green, 6 Rejected red, 5 and others grey |
+| Issue list, calendar | status ID (row class `status-N`) | 1 New blue, 2 In Progress dark blue, 4 Feedback amber, 3 Resolved green, 6 Rejected red, 5 and others grey |
 | Search results | beginning of the status name (English or Czech) | the same colours by name |
 
 The IDs match the default Redmine data. For your own statuses add a rule after the theme:

@@ -76,7 +76,7 @@
     return s;
   }
 
-  var AV_PALETTE = ['#4f46e5', '#0d9488', '#db2777', '#f59e0b', '#334155',
+  var AV_PALETTE = ['#295ea3', '#0d9488', '#db2777', '#f59e0b', '#334155',
                     '#be185d', '#0369a1', '#7c3aed', '#15803d'];
   function initials(name) {
     var parts = (name || '').trim().split(/\s+/).filter(Boolean);

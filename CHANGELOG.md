@@ -4,6 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-16
+
+### Changed
+
+- New default colours. Buttons and active items are navy `#142b49` instead of indigo, soft backgrounds are blue-grey and the active tab has a coral underline. The In Progress status is dark blue on a stronger blue background; the other status, priority and due date colours stay the same.
+- Links and hovered text have their own variables `--rf-link` and `--rf-link-hover`. **If you override `--rf-accent`, set `--rf-link` and `--rf-link-hover` as well**, otherwise links stay blue.
+- New variable `--rf-accent-2` for the decorative accent.
+
+### Fixed
+
+- Long text without spaces (JSON, paths, tokens) in descriptions, comments and wiki pages wraps and no longer overflows the card.
+
 ## [0.10.0] - 2026-10-20
 
 First public release.

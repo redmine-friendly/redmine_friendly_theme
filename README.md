@@ -5,10 +5,10 @@
 
 # Redmine Friendly Theme
 
-A clean, modern theme for Redmine 6 with sidebar navigation, coloured status pills and issue cards on phones.
+A clean, modern theme for Redmine 6 and 7 with sidebar navigation, coloured status pills and issue cards on phones.
 
 [![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_theme?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_theme/releases/latest)
-![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+![Redmine 6.0, 6.1 and 7.0](https://img.shields.io/badge/Redmine-6.0%20%7C%206.1%20%7C%207.0-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_theme?color=52647A)](LICENSE)
 
 **[Documentation](https://redmine-friendly.github.io/theme/)**: installation, usage and settings with screenshots.
@@ -47,7 +47,7 @@ The pictures show the theme alone, without any plugin, with demo data.
 
 ## Requirements
 
-- Redmine 6.0 or newer (developed and tested on 6.0.6 and 6.1.5)
+- Redmine 6.0, 6.1 or 7.0; tested on 6.1.5 and 7.0.4
 
 No gems, no migrations and no build step.
 
@@ -57,7 +57,7 @@ Get the latest release zip (`redmine_friendly_theme-X.Y.Z.zip`) from the [releas
 
 ## Installation
 
-Redmine picks a theme by its directory name. The directory must be named exactly `redmine_friendly`, and in Redmine 6 themes live in `REDMINE_ROOT/themes/` (not in `public/themes/`).
+Redmine picks a theme by its directory name. The directory must be named exactly `redmine_friendly`, and since Redmine 6 themes live in `REDMINE_ROOT/themes/` (not in `public/themes/`).
 
 1. Unpack the release zip into `REDMINE_ROOT/themes/`, or clone the repository under the right name:
 
@@ -153,7 +153,7 @@ Choose another theme in Administration > Settings > Display, delete `themes/redm
 
 ## How it works
 
-- Redmine 6 lets a theme's `application.css` and `responsive.css` replace the core files of the same name. Both theme files therefore start with `@import url(/application.css);` and `@import url(/responsive.css);`, which the asset pipeline rewrites to the fingerprinted core files during precompilation. Do not remove these lines: without them pages render with no core styles.
+- Since version 6, Redmine lets a theme's `application.css` and `responsive.css` replace the core files of the same name. Both theme files therefore start with `@import url(/application.css);` and `@import url(/responsive.css);`, which the asset pipeline rewrites to the fingerprinted core files during precompilation. Do not remove these lines: without them pages render with no core styles.
 - `javascripts/theme.js` adds the class `rf` to `<html>` on its first line and all layout changes are gated by that class. If the script does not run, nothing is hidden or moved.
 - The script consists of independent modules (navigation, issue list, issue detail, issue form, My page, projects, mobile bar). A module that fails does not stop the others.
 - The stylesheets and the script are plain files: vanilla CSS and ES2020, no transpiler, no bundler.

@@ -4,6 +4,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-17
+
+### Added
+
+- Support for Redmine 7.0: the sidebar, account links, header, Gantt chart, calendar and quick search work with its new page structure. The look on Redmine 6 does not change.
+
+### Fixed
+
+- Editing an issue on a phone: the form has one column. Before, the Subject and Description fields were only a few pixels wide, on Redmine 6 as well.
+
 ## [0.11.1] - 2026-12-16
 
 ### Fixed

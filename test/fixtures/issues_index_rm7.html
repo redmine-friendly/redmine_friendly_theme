@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>Issues - Website relaunch - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<!-- page specific tags -->
+</head>
+<body class="theme-Redmine_friendly project-website-relaunch has-main-menu controller-issues action-index" data-text-formatting="common_mark">
+<div id="wrapper">
+<div class="flyout-menu js-flyout-menu">
+        <div class="flyout-menu__search">
+            <form action="/projects/website-relaunch/search" accept-charset="UTF-8" name="form-1a9fb88a" method="get">
+            <input type="hidden" name="issues" value="1" autocomplete="off" />
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+        <div class="flyout-menu__avatar">
+          <a href="/users/5"><span role="img" class="avatar-color-5 s40 avatar">EC</span></a>
+          <a class="user active" href="/users/5">emma</a>
+        </div>
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+</div>
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="/">Home</a></li><li><a class="my-page" href="/my/page">My page</a></li><li><a data-rf-primary="1" data-rf-icon="check" class="my-work" href="/my-work">My work</a></li><li><a class="projects" href="/projects">Projects</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-5 s22 avatar">EC</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Emma Clark</span>
+          <span class="user-login">@emma</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="/my/account">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+<div id="header">
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+    <div id="quick-search">
+        <form action="/projects/website-relaunch/search" accept-charset="UTF-8" name="form-bbd5e09a" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        <input type="hidden" name="issues" value="1" autocomplete="off" />
+        <label for='q'>
+          <a accesskey="4" href="/projects/website-relaunch/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Website relaunch</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=issues" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Bookmarks</strong><a title="Summer festival" href="/projects/summer-festival?jump=issues"><span style="padding-inline-start:0px;">Summer festival</span></a><a title="Website relaunch" class="selected" href="/projects/website-relaunch?jump=issues"><span style="padding-inline-start:0px;">Website relaunch</span></a><strong>Recently used</strong><a title="Office" href="/projects/office?jump=issues"><span style="padding-inline-start:0px;">Office</span></a><strong>All Projects</strong><a title="Office" href="/projects/office?jump=issues"><span style="padding-inline-start:0px;">Office</span></a><a title="Summer festival" href="/projects/summer-festival?jump=issues"><span style="padding-inline-start:0px;">Summer festival</span></a><a title="Website relaunch" class="selected" href="/projects/website-relaunch?jump=issues"><span style="padding-inline-start:0px;">Website relaunch</span></a><a title="Booking" href="/projects/website-booking?jump=issues"><span style="padding-inline-start:16px;">Booking</span></a><a title="Booking calendar" href="/projects/website-calendar?jump=issues"><span style="padding-inline-start:32px;">Booking calendar</span></a><a title="Content" href="/projects/website-content?jump=issues"><span style="padding-inline-start:16px;">Content</span></a></div><div class="drdn-items all-projects selection"><a href="/projects?jump=issues">All Projects</a></div></div></div>
+    </div>
+    <h1><span class="current-project">Website relaunch</span></h1>
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="/projects/website-relaunch/issues/new">New issue</a></li><li><a class="new-issue-category" href="/projects/website-relaunch/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/website-relaunch/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/website-relaunch/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/website-relaunch/news/new">Add news</a></li><li><a class="new-document" href="/projects/website-relaunch/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/website-relaunch/wiki/new">New wiki page</a></li></ul>
+</li><li><a class="overview" href="/projects/website-relaunch">Overview</a></li><li><a class="activity" href="/projects/website-relaunch/activity">Activity</a></li><li><a class="issues selected" href="/projects/website-relaunch/issues">Issues</a></li><li><a class="time-entries" href="/projects/website-relaunch/time_entries">Spent time</a></li><li><a class="gantt" href="/projects/website-relaunch/issues/gantt">Gantt</a></li><li><a class="calendar" href="/projects/website-relaunch/issues/calendar">Calendar</a></li><li><a class="news" href="/projects/website-relaunch/news">News</a></li><li><a class="documents" href="/projects/website-relaunch/documents">Documents</a></li><li><a class="wiki" href="/projects/website-relaunch/wiki">Wiki</a></li><li><a class="settings" href="/projects/website-relaunch/settings">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+<div id="main" class="collapsiblesidebar">
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+        <div id="sidebar-wrapper">
+<h3>Custom queries</h3>
+<ul class="queries"><li><a class="query" data-disable-with="Issues assigned to me" href="/projects/website-relaunch/issues?query_id=1">Issues assigned to me</a></li>
+<li><a class="query" data-disable-with="My open issues" href="/projects/website-relaunch/issues?query_id=8">My open issues</a></li>
+<li><a class="query" data-disable-with="Reported issues" href="/projects/website-relaunch/issues?query_id=2">Reported issues</a></li>
+<li><a class="query" data-disable-with="Updated issues" href="/projects/website-relaunch/issues?query_id=3">Updated issues</a></li>
+<li><a class="query" data-disable-with="Urgent and high" href="/projects/website-relaunch/issues?query_id=9">Urgent and high</a></li>
+<li><a class="query" data-disable-with="Watched issues" href="/projects/website-relaunch/issues?query_id=4">Watched issues</a></li></ul>
+        </div>
+    </div>
+    <div id="content">
+        <div class="contextual">
+    <a class="icon icon-add new-issue" href="/projects/website-relaunch/issues/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--add"></use></svg><span class="icon-label">New issue</span></a>
+  <span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items">
+      <a class="icon icon-stats" href="/projects/website-relaunch/issues/report"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--summary"></use></svg><span class="icon-label">Summary</span></a>
+      <a class="icon icon-import" href="/issues/imports/new?project_id=website-relaunch"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--import"></use></svg><span class="icon-label">Import</span></a>
+    <a class="icon icon-settings" href="/projects/website-relaunch/settings/issues"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--settings"></use></svg><span class="icon-label">Settings</span></a>
+</div></div></span></div>
+<h2>Issues</h2>
+<form id="query_form" action="/projects/website-relaunch/issues" accept-charset="UTF-8" name="query_form-026724b7" method="get">
+  <input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
+<input type="hidden" name="type" id="query_type" value="IssueQuery" disabled="disabled" autocomplete="off" />
+<input type="hidden" name="sort" value="id:desc" autocomplete="off" />
+<div id="query_form_with_buttons" class="hide-when-print">
+<div id="query_form_content">
+  <fieldset id="filters" class="collapsible ">
+    <legend onclick="toggleFieldset(this);" class="icon icon-expanded">
+      <svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      Filters
+    </legend>
+    <div style="">
+<div id="filters-table">
+</div>
+<div class="add-filter">
+<label for="add_filter_select">Add filter</label>
+<select id="add_filter_select"><option value=""></option>
+<option value="status_id">Status</option>
+<option value="tracker_id">Tracker</option>
+<option value="priority_id">Priority</option>
+<option value="author_id">Author</option>
+<option value="assigned_to_id">Assignee</option>
+<option value="fixed_version_id">Target version</option>
+<option value="category_id">Category</option>
+<option value="done_ratio">% Done</option>
+<option value="is_private">Private</option>
+<option value="watcher_id">Watcher</option>
+<option value="updated_by">Updated by</option>
+<option value="last_updated_by">Last updated by</option>
+<option value="subproject_id">Subproject</option>
+<option value="issue_id">Issue</option>
+<option value="friendly_checklist">Checklist</option>
+<option value="friendly_checklist_assignee">Checklist item assignee</option>
+<option value="friendly_pinned">Pinned</option><optgroup label="Text"><option value="subject">Subject</option>
+<option value="description">Description</option>
+<option value="notes">Notes</option>
+<option value="any_searchable">Any searchable text</option></optgroup><optgroup label="Date"><option value="created_on">Created</option>
+<option value="updated_on">Updated</option>
+<option value="closed_on">Closed</option>
+<option value="start_date">Start date</option>
+<option value="due_date">Due date</option></optgroup><optgroup label="Time tracking"><option value="estimated_hours">Estimated time</option>
+<option value="spent_time">Spent time</option></optgroup><optgroup label="File"><option value="attachment">File</option>
+<option value="attachment_description">File description</option></optgroup><optgroup label="Author"><option value="author.group">Author&#39;s Group</option>
+<option value="author.role">Author&#39;s Role</option></optgroup><optgroup label="Assignee"><option value="member_of_group">Assignee&#39;s group</option>
+<option value="assigned_to_role">Assignee&#39;s role</option></optgroup><optgroup label="Target version"><option value="fixed_version.due_date">Target version&#39;s Due date</option>
+<option value="fixed_version.status">Target version&#39;s Status</option></optgroup><optgroup label="Project"><option value="project.status">Project&#39;s Status</option></optgroup><optgroup label="Relations"><option value="relates">Related to</option>
+<option value="duplicates">Is duplicate of</option>
+<option value="duplicated">Has duplicate</option>
+<option value="blocks">Blocks</option>
+<option value="blocked">Blocked by</option>
+<option value="precedes">Precedes</option>
+<option value="follows">Follows</option>
+<option value="copied_to">Copied to</option>
+<option value="copied_from">Copied from</option>
+<option value="parent_id">Parent task</option>
+<option value="child_id">Subtasks</option></optgroup></select>
+</div>
+<input type="hidden" name="f[]" id="f_" value="" autocomplete="off" />
+    </div>
+  </fieldset>
+    <fieldset id="options" class="collapsible collapsed">
+      <legend onclick="toggleFieldset(this);" class="icon icon-collapsed">
+        <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+        Options
+      </legend>
+        <div class="hidden">
+          <div id="list-definition" class="">
+            <div>
+              <div class="field">Columns</div>
+<div class="query-columns">
+      <label for="available_c">Available Columns</label>
+      <select name="available_columns[]" id="available_c" multiple="multiple" size="10" ondblclick="moveOptions(this.form.available_c, this.form.selected_c);"><option value="project">Project</option>
+<option value="parent">Parent task</option>
+<option value="parent.subject">Parent task subject</option>
+<option value="author">Author</option>
+<option value="watcher_users">Watchers</option>
+<option value="updated_on">Updated</option>
+<option value="category">Category</option>
+<option value="fixed_version">Target version</option>
+<option value="start_date">Start date</option>
+<option value="estimated_hours">Estimated time</option>
+<option value="estimated_remaining_hours">Estimated remaining time</option>
+<option value="total_estimated_hours">Total estimated time</option>
+<option value="spent_hours">Spent time</option>
+<option value="total_spent_hours">Total spent time</option>
+<option value="created_on">Created</option>
+<option value="closed_on">Closed</option>
+<option value="last_updated_by">Last updated by</option>
+<option value="relations">Related issues</option>
+<option value="attachments">Files</option>
+<option value="is_private">Private</option>
+<option value="friendly_checklist">Checklist</option></select>
+</div>
+<div class="buttons">
+      <button type="button" class="move-right" onclick="moveOptions(this.form.available_c, this.form.selected_c);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--arrow-narrow-right"></use></svg></button>
+      <button type="button" class="move-left" onclick="moveOptions(this.form.selected_c, this.form.available_c);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--arrow-narrow-left"></use></svg></button>
+</div>
+<div class="query-columns">
+      <label for="selected_c">Selected Columns</label>
+      <select name="c[]" id="selected_c" multiple="multiple" size="10" ondblclick="moveOptions(this.form.selected_c, this.form.available_c);"><option value="tracker">Tracker</option>
+<option value="status">Status</option>
+<option value="priority">Priority</option>
+<option value="subject">Subject</option>
+<option value="assigned_to">Assignee</option>
+<option value="due_date">Due date</option>
+<option value="done_ratio">% Done</option></select>
+</div>
+<div class="buttons">
+      <button type="button" onclick="moveOptionTop(this.form.selected_c);">&#8648;</button>
+      <button type="button" onclick="moveOptionUp(this.form.selected_c);">&#8593;</button>
+      <button type="button" onclick="moveOptionDown(this.form.selected_c);">&#8595;</button>
+      <button type="button" onclick="moveOptionBottom(this.form.selected_c);">&#8650;</button>
+</div>
+            </div>
+            <div>
+              <div class="field"><label for='group_by'>Group results by</label></div>
+              <div><select name="group_by" id="group_by"><option value=""></option>
+<option value="project">Project</option>
+<option value="tracker">Tracker</option>
+<option value="status">Status</option>
+<option value="priority">Priority</option>
+<option value="author">Author</option>
+<option value="assigned_to">Assignee</option>
+<option value="updated_on">Updated</option>
+<option value="category">Category</option>
+<option value="fixed_version">Target version</option>
+<option value="start_date">Start date</option>
+<option value="due_date">Due date</option>
+<option value="done_ratio">% Done</option>
+<option value="created_on">Created</option>
+<option value="closed_on">Closed</option>
+<option value="is_private">Private</option></select></div>
+            </div>
+            <div>
+              <div class="field">Show</div>
+              <div><label class="inline"><input type="checkbox" name="c[]" value="description" /> Description</label><label class="inline"><input type="checkbox" name="c[]" value="last_notes" /> Last notes</label></div>
+            </div>
+            <div>
+              <div class="field">Totals</div>
+              <div><label class="inline"><input type="checkbox" name="t[]" value="estimated_hours" /> Estimated time</label><label class="inline"><input type="checkbox" name="t[]" value="estimated_remaining_hours" /> Estimated remaining time</label><label class="inline"><input type="checkbox" name="t[]" value="spent_hours" /> Spent time</label><input type="hidden" name="t[]" id="t_" value="" autocomplete="off" /></div>
+            </div>
+        </div>
+      </div>
+    </fieldset>
+</div>
+<p class="buttons">
+  <a href="#" onclick="$(&quot;#query_form&quot;).submit(); return false;" class="icon icon-checked"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--checked"></use></svg><span class="icon-label">Apply</span></a>
+  <a class="icon icon-reload" href="/projects/website-relaunch/issues?set_filter=1&amp;sort="><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--reload"></use></svg><span class="icon-label">Clear</span></a>
+      <a href="#" onclick="$(&#39;#query_type&#39;).prop(&#39;disabled&#39;,false);$(&#39;#query_form&#39;).attr(&#39;action&#39;, &#39;/projects/website-relaunch/queries/new&#39;).submit(); return false;" class="icon icon-save"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--save"></use></svg><span class="icon-label">Save custom query</span></a>
+</p>
+</div>
+</form>
+<form data-cm-url="/issues/context_menu" action="/projects/website-relaunch/issues" accept-charset="UTF-8" name="form-c6183dbd" method="post"><input type="hidden" name="authenticity_token" value="x" autocomplete="off" /><input type="hidden" name="back_url" value="/projects/website-relaunch/issues" autocomplete="off" />
+<input type="hidden" name="c[]" value="id" autocomplete="off" /><input type="hidden" name="c[]" value="tracker" autocomplete="off" /><input type="hidden" name="c[]" value="status" autocomplete="off" /><input type="hidden" name="c[]" value="priority" autocomplete="off" /><input type="hidden" name="c[]" value="subject" autocomplete="off" /><input type="hidden" name="c[]" value="assigned_to" autocomplete="off" /><input type="hidden" name="c[]" value="due_date" autocomplete="off" /><input type="hidden" name="c[]" value="done_ratio" autocomplete="off" />
+<div class="autoscroll">
+<table class="list issues odd-even sort-by-id sort-desc">
+  <thead>
+    <tr>
+      <th class="checkbox hide-when-print">
+        <input type="checkbox" name="check_all" id="check_all" value="" class="toggle-selection" title="Check all / Uncheck all" />
+      </th>
+        <th class="id"><a title="Sort by &quot;#&quot;" class="sort desc icon icon-sorted-asc" href="/projects/website-relaunch/issues?sort=id"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--angle-down"></use></svg><span class="icon-label">#</span></a></th>
+        <th class="tracker"><a title="Sort by &quot;Tracker&quot;" href="/projects/website-relaunch/issues?sort=tracker%2Cid%3Adesc">Tracker</a></th>
+        <th class="status"><a title="Sort by &quot;Status&quot;" href="/projects/website-relaunch/issues?sort=status%2Cid%3Adesc">Status</a></th>
+        <th class="priority"><a title="Sort by &quot;Priority&quot;" href="/projects/website-relaunch/issues?sort=priority%3Adesc%2Cid%3Adesc">Priority</a></th>
+        <th class="subject"><a title="Sort by &quot;Subject&quot;" href="/projects/website-relaunch/issues?sort=subject%2Cid%3Adesc">Subject</a></th>
+        <th class="assigned_to"><a title="Sort by &quot;Assignee&quot;" href="/projects/website-relaunch/issues?sort=assigned_to%2Cid%3Adesc">Assignee</a></th>
+        <th class="due_date"><a title="Sort by &quot;Due date&quot;" href="/projects/website-relaunch/issues?sort=due_date%2Cid%3Adesc">Due date</a></th>
+        <th class="done_ratio"><a title="Sort by &quot;% Done&quot;" href="/projects/website-relaunch/issues?sort=done_ratio%2Cid%3Adesc">% Done</a></th>
+      <th class="buttons hide-when-print"></th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr id="issue-21" class="hascontextmenu odd issue tracker-1 status-1 priority-3 priority-high3 behind-schedule assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="21" /></td>
+    <td class="id"><a href="/issues/21">21</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">New</td>
+    <td class="priority">High</td>
+    <td class="subject"><a href="/issues/21">Wrong time zone in the booking confirmation</a></td>
+    <td class="assigned_to"><a class="user active" href="/users/5">Emma Clark</a></td>
+    <td class="due_date">2026-12-20</td>
+    <td class="done_ratio"><table class="progress progress-0"><tr><td style="width: 100%;" class="todo"></td></tr></table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-20" class="hascontextmenu even issue tracker-2 status-2 priority-2 priority-default behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="20" /></td>
+    <td class="id"><a href="/issues/20">20</a></td>
+    <td class="tracker">Feature</td>
+    <td class="status">In Progress</td>
+    <td class="priority">Normal</td>
+    <td class="subject"><a href="/issues/20">Connect the booking calendar</a></td>
+    <td class="assigned_to"><a class="user active" href="/users/6">Liam Novak</a></td>
+    <td class="due_date">2026-12-23</td>
+    <td class="done_ratio"><table class="progress progress-20"><tr><td style="width: 20%;" class="closed" title="20%"></td><td style="width: 80%;" class="todo"></td></tr></table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-19" class="hascontextmenu odd issue tracker-3 status-1 priority-2 priority-default behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="19" /></td>
+    <td class="id"><a href="/issues/19">19</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">New</td>
+    <td class="priority">Normal</td>
+    <td class="subject"><a href="/issues/19">Write the confirmation e-mail</a></td>
+    <td class="assigned_to"><a class="user active" href="/users/7">Sofia Rossi</a></td>
+    <td class="due_date">2026-12-21</td>
+    <td class="done_ratio"><table class="progress progress-0"><tr><td style="width: 100%;" class="todo"></td></tr></table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </table><p class="percent"></p></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+</form>
+<span class="pagination"><ul class="pages"></ul><span><span class="items">(1-11/11)</span> </span></span>
+<p class="other-formats hide-when-print">Also available in:  <span><a class="csv" rel="nofollow" onclick="showModal(&#39;csv-export-options&#39;, &#39;350px&#39;); return false;" href="/projects/website-relaunch/issues.csv">CSV</a></span>
+  <span><a class="pdf" rel="nofollow" href="/projects/website-relaunch/issues.pdf">PDF</a></span>
+  <span><a class="atom" rel="nofollow" href="/projects/website-relaunch/issues.atom?key=aa7724aee5d2136b365f0a51327eac06f3156257">Atom</a></span>
+</p>
+<div id="csv-export-options" style="display:none;">
+  <h3 class="title">CSV export options</h3>
+  <form id="csv-export-form" action="/projects/website-relaunch/issues.csv" accept-charset="UTF-8" name="csv-export-form-078d4fbf" method="get">
+  <input type="hidden" name="set_filter" value="1" autocomplete="off" /><input type="hidden" name="f[]" value="status_id" autocomplete="off" /><input type="hidden" name="op[status_id]" value="o" autocomplete="off" /><input type="hidden" name="v[status_id][]" value="" autocomplete="off" /><input type="hidden" name="c[]" value="id" autocomplete="off" /><input type="hidden" name="c[]" value="tracker" autocomplete="off" /><input type="hidden" name="c[]" value="status" autocomplete="off" /><input type="hidden" name="c[]" value="priority" autocomplete="off" /><input type="hidden" name="c[]" value="subject" autocomplete="off" /><input type="hidden" name="c[]" value="assigned_to" autocomplete="off" /><input type="hidden" name="c[]" value="due_date" autocomplete="off" /><input type="hidden" name="c[]" value="done_ratio" autocomplete="off" /><input type="hidden" name="sort" value="id:desc" autocomplete="off" />
+  <input type="hidden" name="query_name" id="query_name" value="_" autocomplete="off" />
+  <p>
+    <label><input type="radio" name="c[]" id="c__" value="" checked="checked" /> Selected Columns</label><br />
+    <label><input type="radio" name="c[]" id="c__all_inline" value="all_inline" /> All Columns</label>
+  </p>
+    <fieldset id="csv-export-block-columns">
+      <legend>
+        <a href="#" onclick="toggleCheckboxesBySelector(&#39;#csv-export-block-columns input[type=checkbox]&#39;); return false;" title="Check all / Uncheck all" class="icon icon-checked"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--checked"></use></svg><span class="icon-label"></span></a>
+      </legend>
+        <label><input type="checkbox" name="c[]" value="description" /> Description</label>
+        <label><input type="checkbox" name="c[]" value="last_notes" /> Last notes</label>
+    </fieldset>
+  <p><label>Encoding <select name="encoding" id="encoding"><option selected="selected" value="UTF-8">UTF-8</option>
+<option value="ISO-8859-1">ISO-8859-1</option></select></label></p>
+  <p><label>Field separator <select name="field_separator" id="field_separator"><option selected="selected" value=",">Comma</option>
+<option value=";">Semicolon</option></select></label></p>
+  <p class="buttons">
+    <input type="submit" value="Export" onclick="hideModal(this);" />
+    <a href="#" onclick="hideModal(this);; return false;">Cancel</a>
+  </p>
+</form></div>
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="/assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+</div>
+    <div class="mw-timer mw-timer--badge" data-mode="redirect"
+     data-started=""
+     data-stop-url="/my-work/timer/stop" data-time-url="/my-work/time"
+     data-long-title="Running for over 10 h - did you forget to stop it?" hidden>
+  <span class="mw-timer-run">
+    <a class="mw-timer-label" href="/my-work"><span class="mw-timer-elapsed">0:00</span> &middot; <span class="mw-timer-text"></span></a>
+    <button type="button" class="mw-timer-stop" title="Stop timer"><svg class="mw-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 6h12v12H6z"/></svg></button>
+  </span>
+</div>
+ <nav id="friendly-pinned" class="friendly-pinned-nav" hidden aria-label="Pinned issues" data-count="2">
+  <a class="rf-fav-head friendly-pinned-head" href="/issues?f%5B%5D=friendly_pinned&amp;f%5B%5D=status_id&amp;op%5Bfriendly_pinned%5D=%3D&amp;op%5Bstatus_id%5D=%2A&amp;set_filter=1&amp;v%5Bfriendly_pinned%5D%5B%5D=1">Pinned issues</a>
+  <div class="friendly-pinned-links">
+      <a class="rf-fav-link friendly-pinned-link" href="/issues/1" title="Website relaunch - #1 Online booking form"><span class="friendly-pinned-icon" aria-hidden="true"></span><span class="rf-fav-name">Online booking form</span></a>
+      <a class="rf-fav-link friendly-pinned-link" href="/issues/9" title="Summer festival - #9 Book the main stage"><span class="friendly-pinned-icon" aria-hidden="true"></span><span class="rf-fav-name">Book the main stage</span></a>
+  </div>
+</nav>
+</body>
+</html>

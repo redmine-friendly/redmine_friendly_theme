@@ -317,14 +317,14 @@ html.rf-nav #header .mobile-toggle-button { display: none; }
 html.rf-nav #quick-search {
   order: 2; margin-left: auto;
   display: flex; align-items: center; gap: 8px;
-  height: 34px; box-sizing: border-box;
+  height: 34px; min-height: 0; box-sizing: border-box;
   background: var(--rf-bg); border: 1px solid transparent;
   border-radius: var(--rf-radius-sm); padding: 0 12px;
 }
 html.rf-nav #quick-search:focus-within { border-color: var(--rf-accent); background: var(--rf-surface); }
 html.rf-nav #quick-search .rf-search-icon { flex: none; color: var(--rf-text-3); }
 html.rf-nav #quick-search form { display: flex; align-items: center; margin: 0; }
-html.rf-nav #quick-search label { font-size: 0; }
+html.rf-nav #quick-search label { font-size: 0; margin: 0; }
 html.rf-nav #quick-search #q {
   border: 0; border-radius: 0; background: transparent; box-shadow: none;
   height: auto; padding: 0; width: 240px; max-width: 34vw;
@@ -402,66 +402,66 @@ html.rf-nav #sidebar h3 {
 
 /* 6 per-page */
 /* 6.1 login */
-body.controller-account:not(:has(#loggedas)) { margin: 0; background: var(--rf-bg); }
-body.controller-account:not(:has(#loggedas)) #wrapper {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) { margin: 0; background: var(--rf-bg); }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #wrapper {
   position: relative; min-height: 100vh; background: var(--rf-bg);
   justify-content: center; align-items: center; padding: 48px 16px 24px; box-sizing: border-box;
 }
-body.controller-account:not(:has(#loggedas)) #top-menu {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #top-menu {
   display: block; position: absolute; top: 16px; right: 20px;
   background: none; padding: 0; font-size: 13px;
 }
-body.controller-account:not(:has(#loggedas)) #top-menu #account a.login { display: none; }
-body.controller-account:not(:has(#loggedas)) #top-menu a { color: var(--rf-link); font-weight: 600; margin: 0; }
-body.controller-account:not(:has(#loggedas)) #top-menu a:hover { color: var(--rf-link-hover); }
-body.controller-account:not(:has(#loggedas)) #header .mobile-toggle-button { display: none; }
-body.controller-account:not(:has(#loggedas)) #header {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #top-menu #account a.login { display: none; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #top-menu a { color: var(--rf-link); font-weight: 600; margin: 0; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #top-menu a:hover { color: var(--rf-link-hover); }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #header .mobile-toggle-button { display: none; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #header {
   position: static; width: auto; height: auto; min-height: 0; margin: 0 0 22px;
   padding: 0; background: none; color: var(--rf-text);
 }
-body.controller-account:not(:has(#loggedas)) #header h1 {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #header h1 {
   display: flex !important; flex-direction: column; align-items: center; gap: 12px;
   margin: 0; font-size: 20px; font-weight: 700; color: var(--rf-text);
   white-space: normal; text-align: center;
 }
-body.controller-account:not(:has(#loggedas)) #header h1 .rf-brand-mark { width: 46px; height: 46px; border-radius: 13px; font-size: 21px; }
-body.controller-account:not(:has(#loggedas)) #main { flex-grow: 0; display: block; width: 100%; margin: 0; padding: 0; background: none; }
-body.controller-account:not(:has(#loggedas)) #sidebar { display: none; }
-body.controller-account:not(:has(#loggedas)) #content {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #header h1 .rf-brand-mark { width: 46px; height: 46px; border-radius: 13px; font-size: 21px; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #main { flex-grow: 0; display: block; width: 100%; margin: 0; padding: 0; background: none; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #sidebar { display: none; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #content {
   display: flex; flex-direction: column; width: min(100%, 600px); min-height: 0;
   margin: 0 auto; padding: 0; background: none; box-sizing: border-box;
 }
-body.controller-account:not(:has(#loggedas)) #content:has(#login-form) { width: min(100%, 400px); }
-body.controller-account:not(:has(#loggedas)) #content > h2 { text-align: center; margin: 0 0 14px; }
-body.controller-account:not(:has(#loggedas)) #footer {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #content:has(#login-form) { width: min(100%, 400px); }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #content > h2 { text-align: center; margin: 0 0 14px; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #footer {
   margin-top: 28px; padding: 0; border: 0; background: none;
   color: var(--rf-text-3); font-size: 12px;
 }
-body.controller-account:not(:has(#loggedas)) #footer a { color: var(--rf-text-2); }
-body.controller-account:not(:has(#loggedas)) #login-form {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #footer a { color: var(--rf-text-2); }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form {
   margin: 0; background: var(--rf-surface); border: 1px solid var(--rf-border);
   border-radius: var(--rf-radius); padding: 30px 34px; width: 100%;
   box-shadow: var(--rf-shadow-card); box-sizing: border-box;
 }
-body.controller-account:not(:has(#loggedas)) #content .box {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #content .box {
   margin: 0; background: var(--rf-surface); border: 1px solid var(--rf-border);
   border-radius: var(--rf-radius); padding: 22px 24px; box-shadow: var(--rf-shadow-card);
 }
-body.controller-account:not(:has(#loggedas)) #login-form h3 { margin: 0 0 8px; }
-body.controller-account:not(:has(#loggedas)) #login-form table { width: 100%; }
-body.controller-account:not(:has(#loggedas)) #login-form td { padding: 6px 0; display: block; }
-body.controller-account:not(:has(#loggedas)) #login-form label {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form h3 { margin: 0 0 8px; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form table { width: 100%; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form td { padding: 6px 0; display: block; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form label {
   font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: .05em; color: var(--rf-text-3);
 }
-body.controller-account:not(:has(#loggedas)) #login-form label[for=autologin] {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form label[for=autologin] {
   display: flex; align-items: center; gap: 8px; margin: 2px 0 6px;
   text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--rf-text-2);
 }
-body.controller-account:not(:has(#loggedas)) #login-form a.lost_password { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
-body.controller-account:not(:has(#loggedas)) #login-form input[type=text],
-body.controller-account:not(:has(#loggedas)) #login-form input[type=password] { width: 100%; height: auto; box-sizing: border-box; }
-body.controller-account:not(:has(#loggedas)) #login-form input[type=submit] { width: 100%; height: auto; margin-top: 8px; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form a.lost_password { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form input[type=text],
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form input[type=password] { width: 100%; height: auto; box-sizing: border-box; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #login-form input[type=submit] { width: 100%; height: auto; margin-top: 8px; }
 
 /* 6.2 issues list */
 #rf-qi-inline {
@@ -564,6 +564,7 @@ body.controller-issues.action-show { --rf-page-max: 980px; }
 .attributes.rf-meta .splitcontentleft, .attributes.rf-meta .splitcontentright {
   display: block; float: none; width: auto; padding: 0;
 }
+.attributes.rf-meta .splitcontentright { margin-left: 0; }
 .attributes.rf-meta .attribute { display: block; padding: 4px 0; }
 .attributes.rf-meta .attribute .label {
   font-size: 11px; color: var(--rf-text-3); font-weight: 700;
@@ -600,7 +601,8 @@ body.controller-issues.action-create, body.controller-issues.action-update { --r
 }
 #issue-form > .box { display: flow-root; }
 #issue-form > .box, #issue-form fieldset.tabular { container-type: inline-size; }
-#issue-form > .box > fieldset.tabular:has(> #all_attributes) { display: contents; }
+/* Without a box of its own the fieldset must not be the size container, or the edit form never becomes one column. */
+#issue-form > .box > fieldset.tabular:has(> #all_attributes) { display: contents; container-type: normal; }
 #issue-form > .box > fieldset.tabular:has(> #all_attributes) ~ * { clear: left; margin-right: 324px; }
 #issue-form .rf-form-grid > .rf-form-col:first-child { float: left; width: calc(100% - 324px); }
 #issue-form .rf-form-side {
@@ -1068,6 +1070,9 @@ ul.cal > li:nth-last-child(8) { border-bottom-left-radius: var(--rf-radius); }
   font-size: 12px; font-weight: 600; color: var(--rf-text-2);
 }
 .cal .calbody.other-month p.day-num { color: var(--rf-text-3); font-weight: 500; }
+/* Redmine 7 wraps the number and draws its own circle for today. */
+.cal .calbody .day-value { display: inline; position: static; width: auto; height: auto; color: inherit; }
+.cal .calbody.today .day-value::before { content: none; }
 .cal .calbody.today p.day-num {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 22px; height: 22px;
   padding: 0 7px; border-radius: 11px; background: var(--rf-accent); color: var(--rf-on-accent); font-weight: 700;
@@ -1137,35 +1142,37 @@ a.rf-cal-nav:focus-visible, a.rf-cal-today:focus-visible { outline: 2px solid va
 .rf-cal-head button.rf-qt-btn { margin: 0 0 0 auto; }
 html.rf-cal #query_form .contextual.pagination { display: none; }
 /* 6.8 gantt */
+/* The html prefix beats gantt.css, which Redmine 7 loads after the theme. Keep it to one element:
+   the two-class rules of core (.parent, .project, .version) must still set the bar height. */
 .rf-gantt-card {
   background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius);
   overflow: hidden; margin-bottom: 12px;
 }
 table.gantt-table { background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius); }
 .rf-gantt-card table.gantt-table { border: 0; border-radius: 0; }
-.gantt_hdr, #gantt_area .gantt_hdr, .gantt_subjects_container:not(.draw_selected_columns) .gantt_hdr,
-.last_gantt_selected_column .gantt_hdr { border-color: var(--rf-border-soft); color: var(--rf-text-3); font-size: 11px; }
-.gantt_hdr[style*="background"] { background: var(--rf-surface-2) !important; }
-.gantt_hdr.nwday { background: var(--rf-surface-2); color: var(--rf-text-3); }
-.gantt_hdr > a { color: var(--rf-text-2); font-weight: 700; text-decoration: none; white-space: nowrap; }
-.gantt_hdr > a:hover { color: var(--rf-link); }
-.gantt_hdr small { color: var(--rf-text-3); font-size: 10.5px; }
-.gantt_hdr_selected_column_name { color: var(--rf-text-3); font-weight: 700; }
-.gantt_subjects { color: var(--rf-text-2); }
-.gantt_subjects a { color: var(--rf-text); text-decoration: none; }
-.gantt_subjects a:hover { color: var(--rf-link); }
-.gantt_subjects div.project-name a, .gantt_subjects div.version-name a { font-weight: 700; }
-.gantt_subjects div.issue-subject:hover { background: var(--rf-surface-2); }
-.gantt_subjects .issue-behind-schedule a, .gantt_subjects .version-behind-schedule a { color: var(--rf-due-soon-fg); }
-.gantt_subjects .issue-overdue a, .gantt_subjects .version-overdue a, .gantt_subjects .project-overdue a { color: var(--rf-due-over-fg); }
-.gantt_subjects .issue-closed a { color: var(--rf-text-3); text-decoration: line-through; }
-.task { color: var(--rf-text-3); }
-.task.label { font-size: 11px; font-weight: 600; }
-.task_todo { background: var(--rf-accent-soft); border: 1px solid var(--rf-accent-border); border-radius: 7px; height: 8px; }
-.task_late { background: var(--rf-due-over-fg); border-color: var(--rf-due-over-fg); border-radius: 7px; height: 8px; }
-.task_done { background: var(--rf-accent); border-color: var(--rf-accent); border-radius: 7px; height: 8px; }
-.task_todo.parent, .task_late.parent, .task_done.parent { border-radius: 2px; }
-.task_todo.parent { background: var(--rf-text-3); border-color: var(--rf-text-3); }
+html .gantt_hdr, html #gantt_area .gantt_hdr, html .gantt_subjects_container:not(.draw_selected_columns) .gantt_hdr,
+html .last_gantt_selected_column .gantt_hdr { border-color: var(--rf-border-soft); color: var(--rf-text-3); font-size: 11px; }
+html .gantt_hdr[style*="background"] { background: var(--rf-surface-2) !important; }
+html .gantt_hdr.nwday { background: var(--rf-surface-2); color: var(--rf-text-3); }
+html .gantt_hdr > a { color: var(--rf-text-2); font-weight: 700; text-decoration: none; white-space: nowrap; }
+html .gantt_hdr > a:hover { color: var(--rf-link); }
+html .gantt_hdr small { color: var(--rf-text-3); font-size: 10.5px; }
+html .gantt_hdr_selected_column_name { color: var(--rf-text-3); font-weight: 700; }
+html .gantt_subjects { color: var(--rf-text-2); }
+html .gantt_subjects a { color: var(--rf-text); text-decoration: none; }
+html .gantt_subjects a:hover { color: var(--rf-link); }
+html .gantt_subjects div.project-name a, html .gantt_subjects div.version-name a { font-weight: 700; }
+html .gantt_subjects div.issue-subject:hover { background: var(--rf-surface-2); }
+html .gantt_subjects .issue-behind-schedule a, html .gantt_subjects .version-behind-schedule a { color: var(--rf-due-soon-fg); }
+html .gantt_subjects .issue-overdue a, html .gantt_subjects .version-overdue a, html .gantt_subjects .project-overdue a { color: var(--rf-due-over-fg); }
+html .gantt_subjects .issue-closed a { color: var(--rf-text-3); text-decoration: line-through; }
+html .task { color: var(--rf-text-3); }
+html .task.label { font-size: 11px; font-weight: 600; }
+html .task_todo { background: var(--rf-accent-soft); border: 1px solid var(--rf-accent-border); border-radius: 7px; height: 8px; }
+html .task_late { background: var(--rf-due-over-fg); border-color: var(--rf-due-over-fg); border-radius: 7px; height: 8px; }
+html .task_done { background: var(--rf-accent); border-color: var(--rf-accent); border-radius: 7px; height: 8px; }
+html .task_todo.parent, html .task_late.parent, html .task_done.parent { border-radius: 2px; }
+html .task_todo.parent { background: var(--rf-text-3); border-color: var(--rf-text-3); }
 #today_line { border-left: 2px solid var(--rf-accent) !important; }
 #gantt_area div.tooltip:hover span.tip {
   top: 14px; width: 280px; padding: 10px 12px;
@@ -1268,27 +1275,27 @@ body.controller-settings #content .box {
 
 /* 7 plugin-conditional */
 /* 7.0 redmine_oauth */
-body.controller-account:not(:has(#loggedas)) #oauth-form {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #oauth-form {
   order: 1; width: 100%; margin: 0; box-sizing: border-box;
   background: var(--rf-surface); border: 1px solid var(--rf-border);
   border-radius: var(--rf-radius); padding: 26px 30px; box-shadow: var(--rf-shadow-card);
 }
-body.controller-account:not(:has(#loggedas)) #oauth-form-buttons { display: flex; flex-direction: column; gap: 8px; }
-body.controller-account:not(:has(#loggedas)) #oauth-form-buttons button {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #oauth-form-buttons { display: flex; flex-direction: column; gap: 8px; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #oauth-form-buttons button {
   width: 100%; padding: 11px 15px; border: 0; border-radius: var(--rf-radius-sm);
   color: var(--rf-on-accent); font: 600 14px var(--rf-font); cursor: pointer; height: auto;
 }
-body.controller-account:not(:has(#loggedas)) #oauth-form-buttons button:hover { filter: brightness(.92); }
-body.controller-account:not(:has(#loggedas)) fieldset.oauth_collapsible {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) #oauth-form-buttons button:hover { filter: brightness(.92); }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) fieldset.oauth_collapsible {
   order: 2; width: 100%; margin: 22px 0 0; padding: 0; box-sizing: border-box;
   border: 0; border-top: 1px solid var(--rf-border);
 }
-body.controller-account:not(:has(#loggedas)) fieldset.oauth_collapsible > legend {
+body.controller-account:not(:has(#loggedas, #account.dropdown)) fieldset.oauth_collapsible > legend {
   margin: 0 auto; padding: 0 10px; font-size: 12.5px; font-weight: 600; color: var(--rf-text-2);
 }
-body.controller-account:not(:has(#loggedas)) fieldset.oauth_collapsible > legend:hover { color: var(--rf-link); }
-body.controller-account:not(:has(#loggedas)) fieldset.oauth_collapsible > legend::before { color: currentColor; }
-body.controller-account:not(:has(#loggedas)) fieldset.oauth_collapsible #login-form { margin-top: 14px; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) fieldset.oauth_collapsible > legend:hover { color: var(--rf-link); }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) fieldset.oauth_collapsible > legend::before { color: currentColor; }
+body.controller-account:not(:has(#loggedas, #account.dropdown)) fieldset.oauth_collapsible #login-form { margin-top: 14px; }
 /* 7.1 redmine_checklists */
 #checklist_items li:not(.checklist-section) {
   display: flex; align-items: center; gap: 11px;

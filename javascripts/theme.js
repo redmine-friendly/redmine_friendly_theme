@@ -110,10 +110,15 @@
     return a;
   }
 
+  // Redmine 7 has no #loggedas; the mobile menu carries the same link in both versions.
+  function userLink() { return $('#loggedas a.user') || $('.flyout-menu__avatar a.user'); }
+  // Redmine 7 wraps the top menu list.
+  var TOP_LINKS = '#top-menu > ul > li > a, #top-menu .general-menu .top-menu__links > ul > li > a';
   function currentUserName(loggedAs) {
     var c = window.RedmineFriendlySupportConfig;
     var img = $('.flyout-menu__avatar img[title]');
-    return (c && c.currentUserName) || (img && img.getAttribute('title').trim()) || loggedAs.textContent.trim();
+    var full = $('#account .user-name');
+    return (c && c.currentUserName) || (img && img.getAttribute('title').trim()) || (full || loggedAs).textContent.trim();
   }
   function currentUserFirst(loggedAs) {
     var c = window.RedmineFriendlySupportConfig;
@@ -287,7 +292,7 @@
   register('nav', function () {
     var wrapper = $('#wrapper');
     var topMenu = $('#top-menu');
-    var loggedAs = $('#loggedas a.user');
+    var loggedAs = userLink();
     if (!wrapper || !topMenu || !loggedAs) return false;
 
     var projLink = $('#main-menu a[href*="/projects/"]');
@@ -391,7 +396,7 @@
       added++;
     });
     var promoteAfter = $('[data-rf-nav-key="home"]', nav);
-    $$('#top-menu > ul > li > a[data-rf-primary="1"]').forEach(function (src) {
+    $$(TOP_LINKS).filter(function (a) { return a.getAttribute('data-rf-primary') === '1'; }).forEach(function (src) {
       var href = src.getAttribute('href');
       if (!href || seen[href]) return;
       var a = el('a', 'rf-nav-item');
@@ -412,7 +417,7 @@
     var USER_BLOCK = /(^|\s)(administration|help|new-object)(\s|$)/;
     var newIssue = $(NEW_ISSUE_SEL);
     if (newIssue) taken.push(newIssue);
-    var rest = $$('#top-menu > ul > li > a').concat($$('#main-menu > ul > li > a'))
+    var rest = $$(TOP_LINKS).concat($$('#main-menu > ul > li > a'))
       .filter(function (a) {
         if (taken.indexOf(a) !== -1) return false;
         if (USER_BLOCK.test(a.className) || a.matches(NEW_ISSUE_SEL)) return false;
@@ -426,7 +431,7 @@
         return true;
       });
     var gmenu = readGlobalMenu();
-    var globalSrc = $$('#top-menu > ul > li > a');
+    var globalSrc = $$(TOP_LINKS);
     if (!slug) globalSrc = globalSrc.concat($$('#main-menu > ul > li > a'));
     globalSrc.forEach(function (a) {
       if (USER_BLOCK.test(a.className) || (a.closest && a.closest('#account'))) return;
@@ -489,8 +494,8 @@
       a.className = ['rf-user-link'].concat(kept).join(' ');
       uLinks.appendChild(a);
     }
-    $$('#top-menu #account a').forEach(cloneUserLink);
-    $$('#top-menu > ul > li > a.administration, #top-menu > ul > li > a.help').forEach(cloneUserLink);
+    $$('#top-menu #account ul a:not(.my-profile)').forEach(cloneUserLink);
+    $$(TOP_LINKS).filter(function (a) { return a.matches('.administration, .help'); }).forEach(cloneUserLink);
     uCol.appendChild(uLinks);
     user.appendChild(uCol);
     aside.appendChild(user);
@@ -938,7 +943,7 @@
     if (!/\bcontroller-my\b/.test(doc.body.className) ||
         !/\baction-page\b/.test(doc.body.className)) return false;
     var myPage = $('#my-page');
-    var loggedAs = $('#loggedas a.user');
+    var loggedAs = userLink();
     if (!myPage || !loggedAs) return false;
     var first = currentUserFirst(loggedAs);
     var h = new Date().getHours();
@@ -1066,7 +1071,7 @@
       if (!$('.rf-proj-star', li)) {
         var rootLink = $('a.project', box);
         var on = rootLink && rootLink.classList.contains('icon-bookmarked-project');
-        var live = rootLink && $('#loggedas');
+        var live = rootLink && userLink();
         var star = el(live ? 'button' : 'span', 'rf-proj-star');
         if (live) {
           star.type = 'button';
@@ -1423,7 +1428,7 @@
 
   register('authBrand', function () {
     var h1 = $('body.controller-account #header h1');
-    if (!h1 || $('#loggedas') || $('.rf-brand-mark', h1)) return false;
+    if (!h1 || userLink() || $('.rf-brand-mark', h1)) return false;
     var name = h1.textContent.trim();
     if (!name) return false;
     h1.insertBefore(el('span', 'rf-brand-mark', name.charAt(0).toUpperCase()), h1.firstChild);
@@ -1547,7 +1552,7 @@
   });
 
   register('mobileBar', function () {
-    if (!$('#rf-sidebar') && !$('#loggedas a.user')) return false;
+    if (!$('#rf-sidebar') && !userLink()) return false;
     var DEFS = [
       ['#top-menu a.my-page, #rf-sidebar [data-rf-nav-key="home"]', 'home'],
       ['#main-menu a.issues', 'tasks'],

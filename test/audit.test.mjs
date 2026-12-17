@@ -210,3 +210,9 @@ test('wiki text wraps long strings without spaces', () => {
   const css = readFileSync(new URL('../stylesheets/application.css', import.meta.url), 'utf8');
   assert.match(css, /^div\.wiki \{ overflow-wrap: break-word; \}$/m);
 });
+
+test('the edit form fieldset without a box is not a size container', () => {
+  // With container-type left on it, the one-column rule for narrow screens never applies to the edit form.
+  const src = readFileSync(new URL('../stylesheets/application.css', import.meta.url), 'utf8');
+  assert.match(src, /fieldset\.tabular:has\(> #all_attributes\) \{ display: contents; container-type: normal; \}/);
+});

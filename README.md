@@ -11,6 +11,8 @@ A clean, modern theme for Redmine 6 with sidebar navigation, coloured status pil
 ![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_theme?color=52647A)](LICENSE)
 
+**[Documentation](https://redmine-friendly.github.io/theme/)**: installation, usage and settings with screenshots.
+
 It makes Redmine comfortable for people outside IT. It is pure CSS and JavaScript on top of Redmine core: it never patches core files, needs no plugin and stores nothing in the database.
 
 ![Issue list with sidebar navigation, coloured status pills, assignee avatars and highlighted due dates](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_theme/main/docs/images/issue-list.png)
